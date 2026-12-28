@@ -2,10 +2,9 @@
 
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DECK_QUERY } from "@/lib/deck";
+import { createSwipeReader } from "@/lib/gesture";
 
 const TRAVEL_MS = 760;
-const SETTLE_MS = 300; // one trackpad gesture moves one panel
-const DEADZONE = 4;
 const SAVED = "vva-deck";
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -25,8 +24,10 @@ function innerScroll(target: EventTarget | null, deck: HTMLElement, dy: number) 
   return false;
 }
 
+const Chevron = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>;
+
 /**
- * Sections side by side on large screens: one wheel gesture or arrow key moves one panel.
+ * Sections side by side on large screens: one swipe in any direction, or one arrow key, moves one panel.
  * On phones, small windows, touch screens and with reduced motion it is an ordinary vertical page.
  * Every element marked data-stop is a resting place; its value names it in the navigation.
  */
@@ -51,6 +52,7 @@ export function HorizontalScrollGallery({ children, stops }: { children: ReactNo
   const go = useCallback((index: number) => {
     const deck = ref.current;
     if (!deck) return;
+    if (scrollY > 1) scrollTo({ top: 0, behavior: "smooth" }); // come back up from the footer
     const all = lefts();
     const i = Math.max(0, Math.min(all.length - 1, index));
     const from = deck.scrollLeft;
@@ -91,32 +93,50 @@ export function HorizontalScrollGallery({ children, stops }: { children: ReactNo
     const deck = ref.current!;
     const state = run.current;
     const on = () => document.documentElement.hasAttribute("data-deck");
-    let busy = 0;
     let frame = 0;
+    let inner = false;
+    const swipes = createSwipeReader(TRAVEL_MS + 80);
     const place = () => (state.target >= 0 ? state.target : nearest());
+    /** Moves one screen. The footer sits below the last one and is reached only by going down from there. */
+    const page = (way: number, down: boolean) => {
+      if (scrollY > 1) {
+        if (way < 0) scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const at = place();
+      if (way < 0 || at < deck.querySelectorAll("[data-stop]").length - 1) go(at + way);
+      else if (down && state.target < 0) scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    };
 
     const wheel = (e: WheelEvent) => {
-      if (!on() || e.ctrlKey) return;
-      const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (scrollY > 1 || Math.abs(d) < DEADZONE) return;
-      if (!busy && innerScroll(e.target, deck, d)) return;
-      const at = place();
-      const last = deck.querySelectorAll("[data-stop]").length - 1;
-      if (!busy && at === last && d > 0) return; // carry on down to the footer
-      e.preventDefault();
-      const fresh = !busy;
-      clearTimeout(busy);
-      busy = window.setTimeout(() => { busy = 0; }, SETTLE_MS);
-      if (fresh) go(at + (d > 0 ? 1 : -1));
+      if (!on() || e.ctrlKey || (e.target as Element).closest?.(".mega, .dock-panel")) return;
+      const down = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
+      const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
+      const d = (down ? e.deltaY : e.deltaX) * unit;
+      if (!d) return;
+      const way = swipes.read(d, e.timeStamp);
+      // Tall content, such as opened answers, scrolls first. That uses up the gesture.
+      if (way) inner = down && scrollY <= 1 && innerScroll(e.target, deck, d);
+      if (inner && down && innerScroll(e.target, deck, d)) return;
+      if (e.cancelable) e.preventDefault();
+      if (way && !inner) page(way, down);
     };
     const key = (e: KeyboardEvent) => {
       if (!on() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target as HTMLElement;
       if (t.closest("input, select, textarea, [role=tab]") || (e.key === " " && t.closest("button, a, summary"))) return;
-      const d = ["ArrowRight", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey) ? 1 : ["ArrowLeft", "PageUp"].includes(e.key) || e.key === " " ? -1 : 0;
-      if (!d || scrollY > 1 || (d > 0 && place() === deck.querySelectorAll("[data-stop]").length - 1)) return;
+      const down = ["ArrowDown", "PageDown", " "].includes(e.key) && !e.shiftKey;
+      const way = down || e.key === "ArrowRight" ? 1 : ["ArrowLeft", "ArrowUp", "PageUp", " "].includes(e.key) ? -1 : 0;
+      const end = e.key === "Home" ? 0 : e.key === "End" ? Infinity : -1;
+      if (!way && end < 0) return;
       e.preventDefault();
-      go(place() + d);
+      if (e.repeat) return;
+      if (end >= 0) go(end);
+      else page(way, down);
+    };
+    // The logo links to the home page, which here means its first screen.
+    const home = (e: MouseEvent) => {
+      if (on() && !e.metaKey && !e.ctrlKey && (e.target as Element).closest?.('a[href="/"]')) go(0);
     };
     const scroll = () => {
       cancelAnimationFrame(frame);
@@ -125,29 +145,41 @@ export function HorizontalScrollGallery({ children, stops }: { children: ReactNo
         if (on()) sessionStorage.setItem(SAVED, String(deck.scrollLeft / deck.clientWidth));
       });
     };
-    deck.addEventListener("wheel", wheel, { passive: false });
+    addEventListener("wheel", wheel, { passive: false });
+    document.addEventListener("click", home);
     deck.addEventListener("scroll", scroll, { passive: true });
     addEventListener("keydown", key);
     return () => {
-      deck.removeEventListener("wheel", wheel);
+      removeEventListener("wheel", wheel);
+      document.removeEventListener("click", home);
       deck.removeEventListener("scroll", scroll);
       removeEventListener("keydown", key);
-      clearTimeout(busy);
       cancelAnimationFrame(frame);
       cancelAnimationFrame(state.frame);
     };
   }, [go, nearest]);
 
+  const last = current === stops.length - 1;
+  // Only the last screen lets the page move down to the footer.
+  useEffect(() => {
+    const html = document.documentElement;
+    html.toggleAttribute("data-deck-end", last);
+    return () => html.removeAttribute("data-deck-end");
+  }, [last]);
+
   return (
     <>
       <div className="deck" ref={ref}>{children}</div>
       <nav className="deck-nav" aria-label="Sections">
-        <button type="button" onClick={() => go(current - 1)} disabled={current === 0} aria-label="Previous section">&larr;</button>
         <ol>
           {stops.map((s, i) => <li key={s}><button type="button" aria-label={s} aria-current={i === current ? "true" : undefined} onClick={() => go(i)}><span>{s}</span></button></li>)}
         </ol>
-        <button type="button" onClick={() => go(current + 1)} disabled={current === stops.length - 1} aria-label="Next section">&rarr;</button>
       </nav>
+      <button type="button" className="deck-arrow deck-prev" hidden={current === 0} onClick={() => go(current - 1)} aria-label="Previous screen"><Chevron /></button>
+      <button type="button" className="deck-arrow deck-next" hidden={last} data-hint={current === 0} onClick={() => go(current + 1)} aria-label="Next screen"><Chevron /></button>
+      <button type="button" className="deck-first" hidden={current === 0} onClick={() => go(0)} aria-label="Back to the first screen" title="Back to the first screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 12H9.5m4.5-5-5 5 5 5" /></svg>
+      </button>
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** A ring that trails the normal cursor, grows over links and says "Drag" where dragging works. */
+/** A ring that trails the normal cursor, and grows over links. */
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -17,14 +17,13 @@ export function Cursor() {
     };
     let pulled: HTMLElement | null = null;
     const label = (t: Element) => {
-      const kind = t.closest("input, textarea, select") ? "off" : t.closest("a, button, summary, label") ? "link" : t.closest(".hero-canvas, .rack, .story-canvas") ? "drag" : "idle";
+      const kind = t.closest("input, textarea, select") ? "off" : t.closest("a, button, summary, label") ? "link" : "idle";
       if (el.dataset.kind !== kind) el.dataset.kind = kind;
     };
     // The page can move under a still pointer, so look again once scrolling settles.
     let timer = 0;
     const scrolled = () => {
       if (!el.dataset.kind) return;
-      if (el.dataset.kind === "drag") el.dataset.kind = "idle";
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         const t = document.elementFromPoint(tx, ty);
@@ -65,5 +64,5 @@ export function Cursor() {
       document.documentElement.removeEventListener("pointerleave", leave);
     };
   }, []);
-  return <div ref={ref} className="cursor" aria-hidden="true"><span>Drag</span></div>;
+  return <div ref={ref} className="cursor" aria-hidden="true"><span /></div>;
 }

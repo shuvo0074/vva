@@ -18,7 +18,7 @@ export function Footer() {
         {DIVISIONS.map((d) => (
           <List key={d.id} title={d.name} items={[{ href: `/services/${d.id}`, label: "Overview" }, ...byDivision(d.id).map((s) => ({ href: `/services/${s.slug}`, label: s.name }))]} />
         ))}
-        <List title="Company" items={NAV.slice(2)} />
+        <List title="Company" items={NAV.slice(1)} />
       </div>
       <div className="wrap footer-legal">
         <p>&copy; {SITE.name}. Serving the USA, UK, Australia and Europe.</p>

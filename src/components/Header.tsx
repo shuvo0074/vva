@@ -50,7 +50,7 @@ export function Header() {
         </Link>
         <nav id="site-nav" aria-label="Main" data-open={menu}>
           {NAV.map((n) => {
-            const current = n.href === "/" ? path === "/" : path === n.href || path.startsWith(n.href + "/");
+            const current = path === n.href || path.startsWith(n.href + "/");
             if (n.href === "/services")
               return (
                 <div key={n.href} className="mega-item">
