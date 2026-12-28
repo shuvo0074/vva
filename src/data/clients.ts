@@ -1,7 +1,7 @@
 /** Named clients, supplied by the business. Add a fact only when it is confirmed. */
 export type Client = { name: string; note: string; url?: string; /** File in public/clients. Without one, the name is set in type. */ logo?: string };
 export const CLIENTS: Client[] = [
-  { name: "Avanti Mechanical LLC", note: "Current client" },
+  { name: "Avanti Mechanical LLC", note: "Current client", logo: "/clients/avanti-mechanical.webp" },
   { name: "Oak City Homes", note: "Design-build contractor in Raleigh, North Carolina", url: "https://www.builtbyoakcity.com/", logo: "/clients/oak-city-homes.webp" },
   { name: "Peacemaker Land Company", note: "Land company in Arden, North Carolina", url: "https://www.facebook.com/peacemakerland/", logo: "/clients/peacemaker-land.webp" },
 ];
