@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { Calculator } from "@/components/Calculator";
+import { ClientWork } from "@/components/ClientWork";
 import { Closing } from "@/components/Closing";
 import { FaqSearch } from "@/components/FaqSearch";
 import { Handoff } from "@/components/Handoff";
@@ -19,7 +20,7 @@ import { Steps } from "@/components/Steps";
 import { World } from "@/components/World";
 import { WorkStage } from "@/components/WorkStage";
 import { DIVISIONS } from "@/data/divisions";
-import { TESTIMONIALS } from "@/data/general";
+import { CLIENTS } from "@/data/clients";
 import { SITE } from "@/data/site";
 import { WORK, getProject } from "@/data/work";
 import { pageMeta } from "@/lib/seo";
@@ -30,7 +31,7 @@ export const metadata = { ...pageMeta(title, SITE.description, "/"), title: { ab
 const FEATURED = ["otoride", "fleet-manager", "convay-web"].flatMap((s) => getProject(s) ?? []);
 
 /** Names in the section navigation, in the same order as the data-stop marks below. */
-const STOPS = ["Home", "Experience", "People", "Software", "AI", "Process", "Idea to app", "Work", "Demo", "Assist", "Cost", "Industries", "Case studies", "How we work", "Pricing", "Questions", "Start"];
+const STOPS = ["Home", "Experience", "People", "Software", "AI", "Process", "Idea to app", "Work", "Clients", "Demo", "Assist", "Cost", "Industries", "Case studies", "How we work", "Pricing", "Questions", "Start"];
 
 export default function Home() {
   return (
@@ -46,6 +47,10 @@ export default function Home() {
             <div className="actions">
               <Link className="button" href="/book">Book a Discovery Call</Link>
               <Link className="button button-line" href="/start">Tell Us What You Need</Link>
+            </div>
+            <div className="hero-clients">
+              <p>Some of our clients</p>
+              <ul>{CLIENTS.map((c) => <li key={c.name}>{c.name}</li>)}</ul>
             </div>
           </div>
           <HeroStage />
@@ -102,6 +107,8 @@ export default function Home() {
           <WorkStage />
         </div>
       </section>
+
+      <section className="night" data-stop="Clients"><div className="wrap band"><ClientWork /></div></section>
 
       <section className="night" data-stop="Demo">
         <div className="wrap band">
@@ -186,15 +193,6 @@ export default function Home() {
           <PricingOverview />
         </div>
       </section>
-
-      {TESTIMONIALS.length > 0 && (
-        <section className="night"><div className="wrap band">
-          <h2>What clients say</h2>
-          <div className="quotes">
-            {TESTIMONIALS.map((t) => <figure key={t.quote}><blockquote>{t.quote}</blockquote><figcaption>{t.name}, {t.role}</figcaption></figure>)}
-          </div>
-        </div></section>
-      )}
 
       <section className="night" data-stop="Questions"><div className="wrap band split">
         <div className="rise">

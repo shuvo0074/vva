@@ -1,4 +1,6 @@
-export const CATEGORIES = ["Web Applications", "Mobile Applications", "Desktop Software", "SaaS", "AI & Automation", "Business Support"] as const;
+import { UPWORK_URL } from "./clients";
+
+export const CATEGORIES = ["Web Applications", "Mobile Applications", "Desktop Software", "SaaS", "AI & Automation", "Business Support", "Engineering & Design"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export type Project = {
@@ -13,12 +15,16 @@ export type Project = {
   outcome: string;
   features: string[];
   tech: string[];
+  /** Portrait picture for lists and the 3D scene, when the first image is not portrait. */
+  cover?: string;
   images: { src: string; w: number; h: number; alt: string }[];
   links: { label: string; url: string }[];
 };
 
+const upwork = { label: "See it on Upwork", url: UPWORK_URL };
 const play = (id: string) => ({ label: "Google Play", url: `https://play.google.com/store/apps/details?id=${id}` });
 
+/** Software anyone can open and try. */
 export const WORK: Project[] = [
   {
     slug: "otoride",
@@ -162,6 +168,124 @@ export const WORK: Project[] = [
   },
 ];
 
-export const getProject = (slug: string) => WORK.find((p) => p.slug === slug);
-/** Smaller copies used as 3D textures. */
-export const ribbonImage = (p: Project) => p.images[0].src.replace("/work/", "/ribbon/");
+/** Work from our teammate's Upwork portfolio. Descriptions follow what the portfolio says. */
+export const STUDIO: Project[] = [
+  {
+    slug: "architectural-rendering",
+    name: "Architectural Rendering",
+    kind: "Floor plans and 3D views",
+    summary: "Floor plans with interior and exterior 3D renderings of homes and buildings.",
+    categories: ["Engineering & Design"],
+    challenge: "A floor plan is hard to picture as a finished place, especially for people who don't read drawings every day.",
+    solution: "The plans are drawn, then modeled and rendered in 3D so the building can be seen inside and out.",
+    outcome: "Shown in our teammate's Upwork portfolio.",
+    features: ["Floor plans", "Exterior renderings", "Interior renderings"],
+    tech: ["3D modeling", "Rendering"],
+    cover: "/work/architecture-cover.jpg",
+    images: [
+      { src: "/work/architecture-1.jpg", w: 576, h: 1024, alt: "Rendering of a five-story apartment building with planted balconies" },
+      { src: "/work/architecture-2.jpg", w: 1024, h: 576, alt: "Rendering of a glass-walled house with a timber deck and garden" },
+      { src: "/work/architecture-3.jpg", w: 1024, h: 527, alt: "Rendering of a dining area with teal chairs around an oval table" },
+      { src: "/work/architecture-4.jpg", w: 1024, h: 524, alt: "Rendering of a living room with a media wall and tall windows" },
+    ],
+    links: [upwork],
+  },
+  {
+    slug: "power-network-mapping",
+    name: "Power Network Mapping",
+    kind: "GIS and drone imagery",
+    summary: "Roads, buildings and water mapped from satellite and drone images for electricity distribution in Bangladesh.",
+    categories: ["Engineering & Design"],
+    challenge: "Managing electricity distribution across the Mymensingh and Chittagong divisions depends on knowing what is on the ground, and exactly where.",
+    solution: "Features were extracted from satellite and drone images in ArcGIS Pro, then georeferenced, classified by land use and checked for accuracy.",
+    outcome: "Our teammate did this work as a GIS Specialist at the Center for Environmental and Geographic Information Services (CEGIS).",
+    features: ["Road, structure and water body mapping", "Georeferencing", "Land use classification", "Quality checks"],
+    tech: ["ArcGIS Pro", "ArcMap", "Remote sensing"],
+    cover: "/work/gis-cover.jpg",
+    images: [
+      { src: "/work/gis-2.jpg", w: 1024, h: 438, alt: "Drone image in ArcGIS Pro with buildings, roads and ponds outlined by type" },
+      { src: "/work/gis-1.jpg", w: 1024, h: 438, alt: "Mapped town area with every structure classified by color" },
+      { src: "/work/gis-3.jpg", w: 1024, h: 439, alt: "Selected road with its attribute table" },
+      { src: "/work/gis-4.jpg", w: 1024, h: 438, alt: "Mapped structures with their attribute table" },
+    ],
+    links: [upwork],
+  },
+  {
+    slug: "residential-visualization",
+    name: "Residential Visualization",
+    kind: "Photorealistic 3D",
+    summary: "Photorealistic renderings and animation of homes for an architectural firm in Bangladesh.",
+    categories: ["Engineering & Design"],
+    challenge: "An architectural firm needed its residential projects to look real before they were built.",
+    solution: "Our teammate worked on contract as the firm's primary 3D visualizer, handling modeling, lighting and texturing.",
+    outcome: "A video compilation is in our teammate's Upwork portfolio.",
+    features: ["Photorealistic still renderings", "Animated walkthroughs", "Lighting and texturing"],
+    tech: ["3D modeling", "3D lighting", "3D texturing"],
+    cover: "/work/interiors-cover.jpg",
+    images: [{ src: "/work/interiors-1.jpg", w: 1000, h: 750, alt: "Rendering of a dark bedroom with a slatted timber wall and warm lighting" }],
+    links: [upwork],
+  },
+  {
+    slug: "revenue-tracker",
+    name: "Revenue Tracker",
+    kind: "Excel workbook",
+    summary: "An Excel workbook that shows project revenue, costs and overall business health.",
+    categories: ["Business Support"],
+    challenge: "The business needed to see how much each project brought in and how the company was doing overall.",
+    solution: "An Excel workbook that collects project costs and revenue, then turns them into charts.",
+    outcome: "Completed in October 2021.",
+    features: ["Project cost and revenue records", "Weekly cost tracking", "Business health charts"],
+    tech: ["Microsoft Excel"],
+    cover: "/work/tracker-cover.jpg",
+    images: [{ src: "/work/tracker-1.jpg", w: 930, h: 145, alt: "Workbook charts for weekly cost, cost analysis and project health" }],
+    links: [upwork],
+  },
+  {
+    slug: "plc-batch-process",
+    name: "PLC Batch Process",
+    kind: "Industrial control demo",
+    summary: "A demonstration project: a Schneider PLC that fills, heats, mixes and drains a tank in sequence.",
+    categories: ["Engineering & Design"],
+    challenge: "A batch process has to run its steps in order, hold the right level and temperature, and stop safely when something goes wrong.",
+    solution: "A Schneider PLC program runs the whole sequence with alarms and safety steps built in. It works with or without its SCADA control panel.",
+    outcome: "Built as a demonstration, not for a client.",
+    features: ["Level and temperature control", "Alarms and safety steps", "HMI and SCADA control panel"],
+    tech: ["Schneider PLC", "EcoStruxure Control Expert", "SCADA"],
+    cover: "/work/plc-cover.jpg",
+    images: [
+      { src: "/work/plc-1.jpg", w: 1024, h: 456, alt: "PLC project in EcoStruxure Control Expert with its tuning values" },
+      { src: "/work/plc-2.jpg", w: 831, h: 1024, alt: "Analog input and output variables in the PLC program" },
+    ],
+    links: [upwork],
+  },
+  {
+    slug: "generator-control-panel",
+    name: "Generator Control Panel",
+    kind: "Electrical design",
+    summary: "Panel layout and control scheme for a 1,500 kW gas generator.",
+    categories: ["Engineering & Design"],
+    challenge: "A 1,500 kW MWM gas generator needed a control panel, starting from the automation engineer's list of PLC inputs and outputs.",
+    solution: "Our teammate, the service engineer on the project, worked out the panel configuration and drafted the control scheme.",
+    outcome: "Completed in September 2020.",
+    features: ["Control scheme", "Panel configuration", "Isometric view of the panel"],
+    tech: ["EPLAN", "AutoCAD"],
+    cover: "/work/generator-cover.jpg",
+    images: [{ src: "/work/generator-1.jpg", w: 400, h: 309, alt: "Wiring diagram for the generator's engine cooling pump" }],
+    links: [upwork],
+  },
+];
+
+export const ALL_WORK: Project[] = [...WORK, ...STUDIO];
+export const getProject = (slug: string) => ALL_WORK.find((p) => p.slug === slug);
+export const coverOf = (p: Project) => p.cover ?? p.images[0].src;
+
+/** The pictures that circle the logo on the home page: software and studio work in turn, plus a client. */
+export type HeroItem = { key: string; name: string; kind: string; href: string; texture: string };
+const small = (src: string) => src.replace("/work/", "/ribbon/");
+const heroItem = (p: Project): HeroItem => ({ key: p.slug, name: p.name, kind: p.kind, href: `/work/${p.slug}`, texture: small(coverOf(p)) });
+/** The ring turns so that the last ones here come to the front first. */
+const guests: HeroItem[] = ["architectural-rendering", "generator-control-panel", "revenue-tracker", "plc-batch-process", "residential-visualization", "power-network-mapping"].flatMap((slug) => STUDIO.filter((p) => p.slug === slug)).map(heroItem);
+guests.splice(4, 0, { key: "oak-city-homes", name: "Oak City Homes", kind: "Our client in Raleigh, NC", href: "/work#clients", texture: "/ribbon/oak-city-homes-phone.jpg" });
+/** Spread the other work evenly between the apps, all the way around. */
+export const HERO: HeroItem[] = WORK.map(heroItem);
+guests.forEach((g, i) => HERO.splice(Math.round((i * (WORK.length + guests.length)) / guests.length), 0, g));

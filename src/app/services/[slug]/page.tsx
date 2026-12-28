@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Arrow";
 import { Calculator } from "@/components/Calculator";
+import { ClientWork } from "@/components/ClientWork";
 import { Closing } from "@/components/Closing";
 import { InvoiceDemo } from "@/components/InvoiceDemo";
 import { JsonLd } from "@/components/JsonLd";
@@ -63,6 +64,7 @@ function DivisionPage({ d }: { d: Division }) {
       {d.id === "automate" && <section className="night"><div className="wrap band"><h2><HeadlineReveal>Try a simulated run</HeadlineReveal></h2><InvoiceDemo /></div></section>}
       <UseCases items={d.useCases} tools={d.tools} toolsTitle={d.id === "assist" ? "Tools we work in" : "What we build with"} />
       <RelatedWork slugs={d.work} />
+      {d.id === "assist" && <section className="night"><div className="wrap band"><ClientWork /></div></section>}
       <ProcessBand />
       <Faqs items={d.faqs} />
       <Closing />

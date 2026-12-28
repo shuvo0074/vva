@@ -35,7 +35,7 @@ People. Software. AI. One partner for your next stage of growth. Three divisions
 - Confirmed by the user: 6+ years of experience, 40+ hours a week of dedicated support, 9 years in software development.
 - Real projects with screenshots and store links, to be presented as the team's work: `../portfolio/tarmimhoque/src/data/portfolio.js`.
 - Old site copy and images: `old-site/`.
-- Absent, must not be fabricated: testimonials, client counts, results metrics, prices (shown as "Custom quote" until set in `src/data/pricing.ts`), certifications, office locations, response-time promises.
+- Absent, must not be fabricated: testimonials beyond the Upwork reviews quoted in `src/data/clients.ts`, what was done for each named client, client counts, results metrics, prices (shown as "Custom quote" until set in `src/data/pricing.ts`), certifications, office locations, response-time promises.
 
 ## Product Principles
 1. Show real work before making claims.

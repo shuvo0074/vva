@@ -3,7 +3,7 @@ import { DIVISIONS } from "@/data/divisions";
 import { ARTICLES } from "@/data/general";
 import { SERVICES } from "@/data/services";
 import { SITE } from "@/data/site";
-import { WORK } from "@/data/work";
+import { ALL_WORK } from "@/data/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICES.map((s) => `/services/${s.slug}`),
     "/industries",
     "/work",
-    ...WORK.map((p) => `/work/${p.slug}`),
+    ...ALL_WORK.map((p) => `/work/${p.slug}`),
     "/how-we-work",
     "/pricing",
     "/about",

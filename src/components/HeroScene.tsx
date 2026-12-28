@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { WORK, ribbonImage } from "@/data/work";
+import { HERO } from "@/data/work";
 
 const SKY = "#69afe1";
 const INDIGO = "#2c3a96";
@@ -14,6 +14,8 @@ const RX = 3.45;
 const RZ = 2.7;
 const SCREEN_W = 1.06;
 const SCREEN_H = 1.88;
+/** Smaller slabs when there are more of them, so they do not pile up. */
+const SLAB = Math.min(1, 14 / HERO.length);
 
 type Props = {
   active: boolean;
@@ -122,7 +124,7 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
   useEnvironment();
   const router = useRouter();
   const { gl, viewport, invalidate } = useThree();
-  const loaded = useLoader(THREE.TextureLoader, WORK.map(ribbonImage));
+  const loaded = useLoader(THREE.TextureLoader, HERO.map((h) => h.texture));
   const textures = useMemo(
     () =>
       loaded.map((source) => {
@@ -199,12 +201,12 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
     let best = -Infinity;
     slabs.current.forEach((g, i) => {
       if (!g) return;
-      const a = st.angle + (i / WORK.length) * TAU;
+      const a = st.angle + (i / HERO.length) * TAU;
       ringPoint(a, tmp);
       const z = Math.cos(a);
       g.position.set(tmp.x * 1.06, tmp.y, tmp.z * 1.08 + 0.12);
       g.rotation.set(0, Math.sin(a) * 0.75, Math.cos(a) * 0.1);
-      const target = (0.8 + 0.2 * z) * (st.hover === i ? 1.09 : 1);
+      const target = SLAB * (0.8 + 0.2 * z) * (st.hover === i ? 1.09 : 1);
       g.scale.setScalar(st.ready && !still ? THREE.MathUtils.damp(g.scale.x, target, 10, dt) : target);
       if (z > best) {
         best = z;
@@ -230,9 +232,9 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
     s.current.hover = -1;
     setCursor(gl.domElement, "");
   };
-  const open = (slug: string) => (e: ThreeEvent<MouseEvent>) => {
+  const open = (href: string) => (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
-    if (s.current.moved < 8) router.push(`/work/${slug}`);
+    if (s.current.moved < 8) router.push(href);
   };
 
   // Keep the whole loop inside the frame at any canvas shape.
@@ -247,8 +249,8 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
         <mesh geometry={geo.ribbon}>
           <meshPhysicalMaterial color={INDIGO} side={THREE.DoubleSide} roughness={0.38} clearcoat={0.5} clearcoatRoughness={0.3} />
         </mesh>
-        {WORK.map((p, i) => (
-          <group key={p.slug} ref={(g) => { slabs.current[i] = g; }} onPointerOver={over(i)} onPointerOut={out} onClick={open(p.slug)}>
+        {HERO.map((p, i) => (
+          <group key={p.key} ref={(g) => { slabs.current[i] = g; }} onPointerOver={over(i)} onPointerOut={out} onClick={open(p.href)}>
             <mesh geometry={geo.body}>
               <meshStandardMaterial color="#f5faff" roughness={0.35} />
             </mesh>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ClientWork } from "@/components/ClientWork";
 import { Closing } from "@/components/Closing";
 import { CounterAnimation, HeadlineReveal, ParallaxSection } from "@/components/motion/Reveal";
 import { PageHead } from "@/components/PageHead";
@@ -33,9 +34,10 @@ export default function About() {
           <div><dt>Confidentiality</dt><dd>Your information is used for your work and nothing else.</dd></div>
           <div><dt>Integrity</dt><dd>We tell you what we can do, what we can&rsquo;t, and when something has gone wrong.</dd></div>
           <div><dt>Long-term relationships</dt><dd>The better we know your business, the less you have to explain.</dd></div>
-          <div><dt>Work you can check</dt><dd>Our software is public. <Link href="/work">Try it yourself</Link>.</dd></div>
+          <div><dt>Work you can check</dt><dd>Our apps and sites are public. <Link href="/work">Try it yourself</Link>.</dd></div>
         </dl>
       </section>
+      <section className="night"><div className="wrap band"><ClientWork /></div></section>
       <Closing />
     </>
   );

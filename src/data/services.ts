@@ -125,6 +125,7 @@ export const SERVICES: Service[] = [
       { q: "Can you move our data to a new system?", a: "Yes. We map the old fields to the new ones, test on a sample, then move the rest and check the result." },
       { q: "Do you handle one-time cleanups?", a: "Yes. A cleanup can be a single project, with or without ongoing upkeep afterwards." },
     ],
+    work: ["revenue-tracker", "power-network-mapping"],
     related: ["administrative-support", "custom-software-development", "ai-automation"],
   },
   {

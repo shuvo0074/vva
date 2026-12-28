@@ -1,6 +1,3 @@
-/** Add real, approved quotes here. The testimonial section stays hidden while this is empty. */
-export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
-
 export const STEPS = [
   { title: "Discover", body: "A call about the problem, the people involved and what a good result looks like.", you: "Your goals and a rough picture of today's process", get: "An honest view of whether we can help" },
   { title: "Plan", body: "We recommend people, software, automation or a mix, and put the scope in writing.", you: "Feedback on priorities and budget", get: "A written scope, stages and a quote" },

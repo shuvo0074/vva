@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { WORK } from "@/data/work";
+import { HERO } from "@/data/work";
 import { hasWebGL, setPaused, usePaused } from "@/lib/motion";
 import { Guard } from "./Guard";
 import { LogoMark } from "./Logo";
@@ -34,7 +34,7 @@ export function HeroStage() {
   }, []);
 
   const onReady = useCallback(() => setReady(true), []);
-  const project = WORK[front];
+  const project = HERO[front];
 
   return (
     <div className="hero-stage" ref={box} data-ready={ready}>
@@ -53,7 +53,7 @@ export function HeroStage() {
       </div>
       {ready && (
         <div className="hero-caption">
-          <Link href={`/work/${project.slug}`}>{project.name}</Link>
+          <Link href={project.href}>{project.name}</Link>
           <span>{project.kind}</span>
           {!still && (
             <button type="button" onClick={() => setPaused(!paused)}>
