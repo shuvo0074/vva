@@ -121,6 +121,10 @@ a:hover > .arrow { transform: translateX(0.3rem); }
 .c-build { right: 7%; top: 9%; background: var(--indigo); color: #fff; animation-delay: 1.08s, -3s; }
 .c-automate { right: 9%; bottom: 15%; background: var(--lime); color: var(--navy); animation-delay: 1.26s, -5s; }
 @keyframes bob { from { transform: translateY(-7px); } to { transform: translateY(9px); } }
+.hero-tip { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; }
+.hero-tip p { display: grid; width: max-content; padding: 0.55rem 0.95rem; border-radius: 0.7rem; background: var(--navy); color: #c9d5ef; font-size: 0.88rem; line-height: 1.35; text-align: center; box-shadow: 0 1rem 2rem -0.8rem rgb(6 10 40 / 0.7); transform: translate(-50%, calc(-100% - 1.6rem)) scale(0.92); transform-origin: 50% 100%; opacity: 0; transition: opacity 0.15s, transform 0.3s var(--ease); }
+.hero-tip b { font-size: 1.02rem; font-weight: 600; color: #fff; }
+.hero-tip[data-on="true"] p { opacity: 1; transform: translate(-50%, calc(-100% - 1.6rem)); }
 .hero-caption { position: absolute; left: 0; right: 0; bottom: 1.4rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.2rem 0.9rem; font-size: 0.95rem; }
 .hero-caption a { font-weight: 600; }
 .hero-caption button { border: 0; background: none; padding: 0.5rem; text-decoration: underline; text-underline-offset: 0.2em; }

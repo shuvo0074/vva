@@ -22,6 +22,8 @@ type Props = {
   drift: boolean;
   still: boolean;
   onFront: (index: number) => void;
+  /** The screen under the mouse, or -1. */
+  onHover: (index: number) => void;
   onReady: () => void;
 };
 
@@ -98,6 +100,9 @@ function makeBody() {
   return g;
 }
 
+/** Solid shapes hide the screens behind them from the mouse as well. */
+const block = (e: ThreeEvent<MouseEvent>) => e.stopPropagation();
+
 function setCursor(el: HTMLElement, cursor: string) {
   el.style.cursor = cursor;
 }
@@ -120,7 +125,7 @@ function useEnvironment() {
   }, [gl, scene]);
 }
 
-function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
+function Sculpture({ drift, still, onFront, onHover, onReady }: Omit<Props, "active">) {
   useEnvironment();
   const router = useRouter();
   const { gl, viewport, invalidate } = useThree();
@@ -144,7 +149,7 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
   const geo = useMemo(() => ({ ribbon: makeRibbon(), v: makeV(), face: makeFace(), body: makeBody() }), []);
   const root = useRef<THREE.Group>(null);
   const slabs = useRef<(THREE.Group | null)[]>([]);
-  const s = useRef({ angle: 0, velocity: 0, dragging: false, moved: 0, lastX: 0, hover: -1, front: -1, px: 0, py: 0, ready: false });
+  const s = useRef({ angle: 0, velocity: 0, dragging: false, moved: 0, lastX: 0, hover: -1, front: -1, px: 0, py: 0, ready: false, inside: false, frame: 0 });
 
   useEffect(() => {
     const el = gl.domElement;
@@ -170,11 +175,17 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
     const up = () => {
       st.dragging = false;
     };
+    const enter = () => { st.inside = true; };
+    const leave = () => { st.inside = false; };
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
     el.addEventListener("pointerdown", down);
     addEventListener("pointermove", move, { passive: true });
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
     return () => {
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
       el.removeEventListener("pointerdown", down);
       removeEventListener("pointermove", move);
       removeEventListener("pointerup", up);
@@ -184,7 +195,7 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
 
   const tmp = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame((_, delta) => {
+  useFrame(({ events }, delta) => {
     const st = s.current;
     const dt = Math.min(delta, 0.05);
     if (!st.dragging) {
@@ -213,6 +224,8 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
         front = i;
       }
     });
+    // The scene moves under a resting mouse, so look again at what it is pointing to.
+    if (st.inside && !st.dragging && ++st.frame % 5 === 0) events.update?.();
     if (front !== st.front) {
       st.front = front;
       onFront(front);
@@ -226,10 +239,13 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
   const over = (i: number) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     s.current.hover = i;
+    if (e.pointerType === "mouse") onHover(i);
     setCursor(gl.domElement, "pointer");
   };
-  const out = () => {
+  const out = (i: number) => () => {
+    if (s.current.hover !== i) return; // the mouse is already on the next screen
     s.current.hover = -1;
+    onHover(-1);
     setCursor(gl.domElement, "");
   };
   const open = (href: string) => (e: ThreeEvent<MouseEvent>) => {
@@ -243,14 +259,14 @@ function Sculpture({ drift, still, onFront, onReady }: Omit<Props, "active">) {
   return (
     <group scale={fit}>
       <group ref={root}>
-        <mesh geometry={geo.v}>
+        <mesh geometry={geo.v} onPointerOver={block} onClick={block}>
           <meshPhysicalMaterial color={SKY} roughness={0.32} clearcoat={0.6} clearcoatRoughness={0.25} />
         </mesh>
-        <mesh geometry={geo.ribbon}>
+        <mesh geometry={geo.ribbon} onPointerOver={block} onClick={block}>
           <meshPhysicalMaterial color={INDIGO} side={THREE.DoubleSide} roughness={0.38} clearcoat={0.5} clearcoatRoughness={0.3} />
         </mesh>
         {HERO.map((p, i) => (
-          <group key={p.key} ref={(g) => { slabs.current[i] = g; }} onPointerOver={over(i)} onPointerOut={out} onClick={open(p.href)}>
+          <group key={p.key} ref={(g) => { slabs.current[i] = g; }} onPointerOver={over(i)} onPointerOut={out(i)} onClick={open(p.href)}>
             <mesh geometry={geo.body}>
               <meshStandardMaterial color="#f5faff" roughness={0.35} />
             </mesh>
