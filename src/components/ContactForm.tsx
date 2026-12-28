@@ -1,14 +1,15 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import type { FormEvent } from "react";
 import { DIVISIONS } from "@/data/divisions";
 import { openEmail } from "@/lib/mail";
 import { track } from "./Analytics";
 import { MailFallback } from "./MailFallback";
+import { SendButton, useSend } from "./SendButton";
 
 /** Contact message, or a discovery call request when `call` is set. */
 export function ContactForm({ call = false }: { call?: boolean }) {
-  const [opened, setOpened] = useState(false);
+  const [state, send] = useSend();
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,7 +24,7 @@ export function ContactForm({ call = false }: { call?: boolean }) {
       get("company"),
     ]);
     track("generate_lead", { method: call ? "discovery_call" : "contact_form" });
-    setOpened(true);
+    send();
   }
 
   return (
@@ -51,8 +52,8 @@ export function ContactForm({ call = false }: { call?: boolean }) {
         <textarea name="message" rows={call ? 4 : 6} required minLength={10} maxLength={1500} />
       </label>
       <p className="hint">This opens your email app with the message filled in. Please don&rsquo;t include passwords.</p>
-      <button className="button" type="submit">{call ? "Request the call by email" : "Write the email"}</button>
-      <MailFallback show={opened} />
+      <SendButton state={state}>{call ? "Request the call by email" : "Write the email"}</SendButton>
+      <MailFallback show={state === "opened"} />
     </form>
   );
 }

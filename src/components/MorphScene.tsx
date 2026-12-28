@@ -202,7 +202,7 @@ function Points({ moving, reduced, progress }: Omit<Props, "active">) {
     };
     const scroll = () => invalidate();
     addEventListener("pointermove", move, { passive: true });
-    addEventListener("scroll", scroll, { passive: true });
+    addEventListener("scroll", scroll, { capture: true, passive: true });
     el.addEventListener("pointerdown", down);
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
@@ -211,7 +211,7 @@ function Points({ moving, reduced, progress }: Omit<Props, "active">) {
       removeEventListener("pointerup", up);
       removeEventListener("pointercancel", up);
       removeEventListener("pointermove", move);
-      removeEventListener("scroll", scroll);
+      removeEventListener("scroll", scroll, { capture: true });
     };
   }, [gl, invalidate]);
 

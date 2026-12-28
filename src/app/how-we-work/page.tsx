@@ -1,5 +1,6 @@
 import { Closing } from "@/components/Closing";
 import { Handoff } from "@/components/Handoff";
+import { HeadlineReveal } from "@/components/motion/Reveal";
 import { PageHead } from "@/components/PageHead";
 import { Steps } from "@/components/Steps";
 import { pageMeta } from "@/lib/seo";
@@ -12,14 +13,14 @@ export default function Page() {
       <PageHead title="Small stages. Clear scope. No surprises." trail={[{ name: "How We Work", path: "/how-we-work" }]}>
         <p className="lead">The same four stages apply whether you need an assistant, an app or an automation.</p>
       </PageHead>
-      <section className="indigo"><div className="wrap band"><h2>Four stages</h2><Steps detail /></div></section>
+      <section className="indigo"><div className="wrap band"><h2><HeadlineReveal>Four stages</HeadlineReveal></h2><Steps detail /></div></section>
       <section className="wrap band">
-        <div className="band-head"><h2>Who does what</h2><p>Part of planning is deciding which steps belong to people and which to software.</p></div>
+        <div className="band-head"><h2><HeadlineReveal>Who does what</HeadlineReveal></h2><p>Part of planning is deciding which steps belong to people and which to software.</p></div>
         <Handoff />
       </section>
       <section className="warm">
         <div className="wrap band split">
-          <h2>What you can expect</h2>
+          <h2><HeadlineReveal>What you can expect</HeadlineReveal></h2>
           <dl className="tasks">
             <div><dt>Scope in writing</dt><dd>You know what is included before you agree to anything.</dd></div>
             <div><dt>Careful access</dt><dd>We ask for user invitations and the least access needed, never for passwords by email or form.</dd></div>

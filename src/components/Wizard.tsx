@@ -6,6 +6,7 @@ import { DIVISIONS, type DivisionId } from "@/data/divisions";
 import { openEmail } from "@/lib/mail";
 import { track } from "./Analytics";
 import { MailFallback } from "./MailFallback";
+import { SendButton, useSend } from "./SendButton";
 
 const SIGNS: { id: string; text: string; points: Partial<Record<DivisionId, number>> }[] = [
   { id: "small", text: "Small tasks eat up my day", points: { assist: 2 } },
@@ -25,7 +26,7 @@ export function Wizard({ need }: { need?: DivisionId }) {
   const [step, setStep] = useState(0);
   const [signs, setSigns] = useState<string[]>(need ? PRESET[need] : []);
   const [when, setWhen] = useState(WHEN[0]);
-  const [opened, setOpened] = useState(false);
+  const [state, send] = useSend();
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
@@ -61,7 +62,7 @@ export function Wizard({ need }: { need?: DivisionId }) {
       get("country"),
     ]);
     track("generate_lead", { method: "project_guide", service: names });
-    setOpened(true);
+    send();
   }
 
   return (
@@ -121,10 +122,10 @@ export function Wizard({ need }: { need?: DivisionId }) {
             <label><span>Anything to add? <small>(optional)</small></span><textarea name="details" rows={4} maxLength={1200} /></label>
             <p className="hint">This opens your email app with your answers filled in. Please don&rsquo;t include passwords.</p>
             <div className="wizard-nav">
-              <button type="submit" className="button">Write the email</button>
+              <SendButton state={state}>Write the email</SendButton>
               <button type="button" className="button button-line" onClick={() => go(0)}>Change my answers</button>
             </div>
-            <MailFallback show={opened} />
+            <MailFallback show={state === "opened"} />
           </form>
         </>
       )}

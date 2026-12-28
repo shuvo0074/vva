@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
 import { PageHead } from "@/components/PageHead";
@@ -36,7 +37,9 @@ export default async function ProjectPage({ params }: Props) {
       <section className="wrap band project-body">
         <div className="shots" data-count={p.images.length}>
           {p.images.map((img, i) => (
-            <Image key={img.src} src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="(max-width: 700px) 70vw, 320px" preload={i === 0} />
+            <ViewTransition key={img.src} name={i === 0 ? `shot-${p.slug}` : undefined} share="morph" default="none">
+              <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="(max-width: 700px) 70vw, 320px" preload={i === 0} />
+            </ViewTransition>
           ))}
         </div>
         <div className="case">

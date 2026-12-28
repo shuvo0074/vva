@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
-import { DivisionPanels } from "@/components/DivisionPanels";
+import { FadeUpReveal, HeadlineReveal } from "@/components/motion/Reveal";
+import { OfferGrid } from "@/components/OfferGrid";
 import { PageHead } from "@/components/PageHead";
-import { Spot } from "@/components/Spot";
+import { ServiceScene } from "@/components/scenes/ServiceScene";
 import { DIVISIONS } from "@/data/divisions";
 import { pageMeta } from "@/lib/seo";
 
@@ -16,16 +17,19 @@ export default function Services() {
         <p className="lead">Choose a division, or combine them. If you are not sure, three questions will point you to a starting place.</p>
         <div className="actions"><Link className="button" href="/start">Find my starting point</Link></div>
       </PageHead>
-      <section className="warm"><div className="wrap band"><h2>Three divisions</h2><DivisionPanels /></div></section>
       {DIVISIONS.map((d) => (
-        <section key={d.id} className="wrap band">
-          <div className="band-head"><h2>{d.name}</h2><p>{d.solution}</p></div>
-          <Spot className="bento bento-even">
-            {d.offers.map((o) => {
-              const body = <><h3>{o.name}</h3><p>{o.body}</p></>;
-              return o.href ? <Link key={o.name} href={o.href} className="tile" data-spot>{body}<Arrow /></Link> : <div key={o.name} className="tile" data-spot>{body}</div>;
-            })}
-          </Spot>
+        <section key={d.id} className={`division on-${d.id}`}>
+          <div className="wrap band">
+            <div className="division-head">
+              <div>
+                <h2><HeadlineReveal>{d.name}</HeadlineReveal></h2>
+                <p>{d.solution}</p>
+                <p><Link className="chapter-link" href={`/services/${d.id}`}>See everything in {d.name}<Arrow /></Link></p>
+              </div>
+              <FadeUpReveal className="division-scene"><ServiceScene division={d.id} /></FadeUpReveal>
+            </div>
+            <OfferGrid items={d.offers} />
+          </div>
         </section>
       ))}
       <Closing />

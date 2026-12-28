@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { DivisionId } from "@/data/divisions";
 import { breadcrumbs } from "@/lib/seo";
 import { JsonLd } from "./JsonLd";
+import { NetField } from "./NetField";
 import { Words } from "./Words";
 import { FlowLines } from "./FlowLines";
 
@@ -11,7 +12,7 @@ export function PageHead({ title, trail, children, aside, tone }: { title: strin
   return (
     <div className={`page-head${tone ? ` on-${tone}` : ""}${aside ? " has-aside" : ""}`}>
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, ...trail])} />
-      <FlowLines />
+      {aside ? <NetField /> : <FlowLines />}
       <div className="wrap head-grid">
         <div>
           {parents.length > 0 && (

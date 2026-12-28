@@ -17,7 +17,7 @@ export function MailFallback({ show }: { show: boolean }) {
     <div role="status">
       {show && (
         <p className="form-opened">
-          Didn&rsquo;t your email app open? Write to {SITE.email} instead.{" "}
+          Your message should now be open in your email app. Press send there to finish. Nothing opened? Write to {SITE.email} instead.{" "}
           <button type="button" onClick={copy}>{copied === "done" ? "Address copied" : "Copy address"}</button>
           {copied === "failed" && " Copying was blocked, so please select the address above."}
         </p>

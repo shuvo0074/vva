@@ -3,16 +3,20 @@ import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { Calculator } from "@/components/Calculator";
 import { Closing } from "@/components/Closing";
-import { DivisionStory } from "@/components/DivisionStory";
 import { FaqSearch } from "@/components/FaqSearch";
 import { Handoff } from "@/components/Handoff";
 import { HeroStage } from "@/components/HeroStage";
 import { Industries } from "@/components/Industries";
 import { InvoiceDemo } from "@/components/InvoiceDemo";
+import { HorizontalScrollGallery } from "@/components/motion/HorizontalScrollGallery";
+import { CounterAnimation, FadeUpReveal, HeadlineReveal, ImageMaskReveal, StaggerContainer, StaggerItem, TextScramble } from "@/components/motion/Reveal";
+import { StickyScrollStory } from "@/components/motion/StickyScrollStory";
+import { OfferGrid } from "@/components/OfferGrid";
 import { PricingOverview } from "@/components/Pricing";
-import { Spot } from "@/components/Spot";
+import { AssistScene } from "@/components/scenes/AssistScene";
+import { BuildScene } from "@/components/scenes/BuildScene";
 import { Steps } from "@/components/Steps";
-import { Words } from "@/components/Words";
+import { World } from "@/components/World";
 import { WorkStage } from "@/components/WorkStage";
 import { DIVISIONS } from "@/data/divisions";
 import { TESTIMONIALS } from "@/data/general";
@@ -25,13 +29,18 @@ export const metadata = { ...pageMeta(title, SITE.description, "/"), title: { ab
 
 const FEATURED = ["otoride", "fleet-manager", "convay-web"].flatMap((s) => getProject(s) ?? []);
 
+/** Names in the section navigation, in the same order as the data-stop marks below. */
+const STOPS = ["Home", "Experience", "People", "Software", "AI", "Process", "Idea to app", "Work", "Demo", "Assist", "Cost", "Industries", "Case studies", "How we work", "Pricing", "Questions", "Start"];
+
 export default function Home() {
   return (
-    <>
-      <section className="hero">
+    <div className="world-page">
+      <World />
+      <HorizontalScrollGallery stops={STOPS}>
+      <section className="hero" data-stop="Home">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1><span>People.</span> <span>Software.</span> <span className="lime">AI.</span></h1>
+            <h1><span className="word" style={{ "--i": 0 } as React.CSSProperties}><span>People.</span></span> <span className="word" style={{ "--i": 2 } as React.CSSProperties}><span>Software.</span></span> <span className="word lime" style={{ "--i": 4 } as React.CSSProperties}><span><TextScramble text="AI." /></span></span></h1>
             <p className="hero-sub">One partner for your next stage of growth.</p>
             <p>Professional virtual assistance, custom software and intelligent automation that help you streamline operations and grow more efficiently.</p>
             <div className="actions">
@@ -43,47 +52,61 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust" aria-label="Experience">
-        <div className="wrap trust-grid">
-          <p className="trust-big"><strong>9</strong><span>years of software development experience</span></p>
-          <p><strong>6+ years</strong> supporting business operations</p>
-          <p><strong>{WORK.length} projects</strong> you can open and try yourself</p>
-          <p><strong>4 regions</strong> served: USA, UK, Australia and Europe</p>
+      <section className="trust" aria-label="Experience" data-float="trust" data-stop="Experience">
+        <div className="wrap trust-panel">
+          <p className="trust-line"><HeadlineReveal>One remote team that runs the work and builds the tools behind it</HeadlineReveal></p>
+          <StaggerContainer className="trust-grid">
+            <StaggerItem><p className="trust-big"><strong><CounterAnimation value={9} /></strong><span>years of software development experience</span></p></StaggerItem>
+            <StaggerItem><p><strong><CounterAnimation value={6} suffix="+" /> years</strong> supporting business operations</p></StaggerItem>
+            <StaggerItem><p><strong><CounterAnimation value={WORK.length} /> projects</strong> you can open and try yourself</p></StaggerItem>
+            <StaggerItem><p><strong><CounterAnimation value={4} /> regions</strong> served: USA, UK, Australia and Europe</p></StaggerItem>
+          </StaggerContainer>
         </div>
       </section>
 
       <section className="navy story-band">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2><Words>Assist. Build. Automate.</Words></h2>
+            <h2><HeadlineReveal>Assist. Build. Automate.</HeadlineReveal></h2>
             <p>Three divisions, one team. Take the one you need today and add the others when they start to make sense.</p>
           </div>
-          <DivisionStory />
+          <StickyScrollStory />
         </div>
       </section>
 
-      <section className="wrap band">
+      <section className="sheet" data-stop="Process"><div className="wrap band">
         <div className="band-head rise">
-          <h2><Words>The real gains are where they meet</Words></h2>
+          <h2><HeadlineReveal>The real gains are where they meet</HeadlineReveal></h2>
           <p>Automation takes the routine steps and people take the judgment calls. Pick a process, then press any label to hand that step over.</p>
         </div>
         <Handoff />
+      </div></section>
+
+      <section className="mist" data-stop="Idea to app">
+        <div className="wrap band duet">
+          <div className="rise">
+            <h2><HeadlineReveal>One idea, shaped for every screen</HeadlineReveal></h2>
+            <p>We start with the rough version, agree what matters, then build it where your people will use it. Press a stage to see it change.</p>
+            <p><Link className="chapter-link" href="/services/build">What we build<Arrow /></Link></p>
+          </div>
+          <BuildScene />
+        </div>
       </section>
 
-      <section className="work-band">
+      <section className="work-band" data-stop="Work">
         <div className="wrap">
           <div className="band-head">
-            <h2>Real products, in real hands</h2>
+            <h2><HeadlineReveal>Real products, in real hands</HeadlineReveal></h2>
             <p>Apps and sites our team has worked on, live for you to try.</p>
           </div>
           <WorkStage />
         </div>
       </section>
 
-      <section className="mist">
+      <section className="mist" data-stop="Demo">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2><Words>Watch an automation ask for help</Words></h2>
+            <h2><HeadlineReveal>Watch an automation ask for help</HeadlineReveal></h2>
             <p>Good automation knows when to stop. Run this simulated example: it reads an invoice, notices a problem, and waits for you.</p>
           </div>
           <InvoiceDemo />
@@ -91,41 +114,39 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="warm">
+      <section className="warm" data-stop="Assist">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2><Words>Hand over more than your inbox</Words></h2>
+            <h2><HeadlineReveal>Hand over more than your inbox</HeadlineReveal></h2>
             <p>Virtual assistance that covers the daily running of a business, part-time, full-time or by project.</p>
           </div>
-          <Spot className="bento">
-            <div className="tile tile-photo" data-spot>
-              <Image src="/photos/desk.jpg" alt="A person working at a laptop beside handwritten notes" width={1600} height={1067} sizes="(max-width: 800px) 100vw, 620px" />
-            </div>
-            {DIVISIONS[0].offers.map((o) => {
-              const body = <><h3>{o.name}</h3><p>{o.body}</p></>;
-              return o.href ? <Link key={o.name} href={o.href} className="tile" data-spot>{body}<Arrow /></Link> : <div key={o.name} className="tile" data-spot>{body}</div>;
-            })}
-          </Spot>
-          <div className="calc-wrap">
-            <h3>What is that work costing you now?</h3>
-            <Calculator />
-          </div>
+          <OfferGrid items={DIVISIONS[0].offers} lead={<AssistScene />} />
         </div>
       </section>
 
-      <section className="navy">
+      <section className="sheet" data-stop="Cost">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2><Words>Industries we work with</Words></h2>
+            <h2><HeadlineReveal>What is that work costing you now?</HeadlineReveal></h2>
+            <p>Move the slider. The figure uses your numbers, not ours.</p>
+          </div>
+          <FadeUpReveal><Calculator /></FadeUpReveal>
+        </div>
+      </section>
+
+      <section className="navy" data-float="industries" data-stop="Industries">
+        <div className="wrap band">
+          <div className="band-head rise">
+            <h2><HeadlineReveal>Industries we work with</HeadlineReveal></h2>
             <p>The tools differ, but the pressure is familiar: more work, the same number of hours.</p>
           </div>
           <Industries />
         </div>
       </section>
 
-      <section className="wrap band">
+      <section className="sheet" data-stop="Case studies"><div className="wrap band">
         <div className="band-head rise">
-          <h2><Words>Case studies</Words></h2>
+          <h2><HeadlineReveal>Case studies</HeadlineReveal></h2>
           <p>What each product had to solve, and how it was built. <Link className="text-link" href="/work">See all projects</Link></p>
         </div>
         <div className="features">
@@ -137,29 +158,29 @@ export default function Home() {
                 <p>{p.challenge}</p>
                 <span className="feature-more">Read the case study<Arrow /></span>
               </div>
-              <div className="feature-shots">
+              <ImageMaskReveal className="feature-window"><span className="feature-shots">
                 {p.images.map((i) => <Image key={i.src} src={i.src} alt="" width={i.w} height={i.h} sizes="280px" />)}
-              </div>
+              </span></ImageMaskReveal>
             </Link>
             </div>
           ))}
         </div>
-      </section>
+      </div></section>
 
-      <section className="indigo">
+      <section className="indigo" data-float="steps" data-stop="How we work">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2><Words>How we work</Words></h2>
+            <h2><HeadlineReveal>How we work</HeadlineReveal></h2>
             <p>Small, visible stages, so you are never waiting months to see something. <Link className="text-link" href="/how-we-work">The full process</Link></p>
           </div>
           <Steps />
         </div>
       </section>
 
-      <section className="warm">
+      <section className="warm" data-stop="Pricing">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2><Words>Pricing that follows the work</Words></h2>
+            <h2><HeadlineReveal>Pricing that follows the work</HeadlineReveal></h2>
             <p>You get a written scope and a clear quote before you commit. <Link className="text-link" href="/pricing">Compare the options</Link></p>
           </div>
           <PricingOverview />
@@ -167,23 +188,24 @@ export default function Home() {
       </section>
 
       {TESTIMONIALS.length > 0 && (
-        <section className="wrap band">
+        <section className="sheet"><div className="wrap band">
           <h2>What clients say</h2>
           <div className="quotes">
             {TESTIMONIALS.map((t) => <figure key={t.quote}><blockquote>{t.quote}</blockquote><figcaption>{t.name}, {t.role}</figcaption></figure>)}
           </div>
-        </section>
+        </div></section>
       )}
 
-      <section className="wrap band split">
+      <section className="sheet" data-stop="Questions"><div className="wrap band split">
         <div className="rise">
-          <h2><Words>Questions, answered</Words></h2>
+          <h2><HeadlineReveal>Questions, answered</HeadlineReveal></h2>
           <p className="after">Can&rsquo;t find yours? <Link className="text-link" href="/contact">Ask us directly</Link></p>
         </div>
         <FaqSearch />
-      </section>
+      </div></section>
 
       <Closing />
-    </>
+      </HorizontalScrollGallery>
+    </div>
   );
 }

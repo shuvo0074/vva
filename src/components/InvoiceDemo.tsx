@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Tick } from "./Mocks";
+import { Tick } from "./Tick";
 
 const FIELDS = [
   { label: "Supplier", value: "Northgate Paper Co." },

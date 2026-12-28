@@ -20,7 +20,15 @@ Next.js site for visionariesvirtualaid.com. Every page is pre-rendered for searc
 - `src/components/WorkStage.tsx`: the project slider
 - `src/components/MorphScene.tsx`: the particle scene (people, software, AI)
 - `src/components/FlowLines.tsx`: the moving lines on page heads
+- `src/components/World.tsx`: the layer behind the home page: network lines (`NetField.tsx`) and floating 3D objects (`FloatScene.tsx`, where each object's place, size and color is set)
+- `src/components/scenes/`: the Assist, Build and Automate animations
+- `src/components/motion/`: reusable motion parts (reveals, counters, sticky story, sideways gallery). Shared durations, easing and stagger are in `config.ts`.
+- `src/lib/deck.ts`: the screen size at which the home page becomes sideways
 - `src/app/globals.css`: colors and layout
+
+## Home page layout
+
+On large screens with a mouse or trackpad, the home page moves sideways, one section per scroll gesture or arrow key. Phones, tablets, small windows and visitors who ask for reduced motion get a normal vertical page. To add a section, give it a `data-stop` name in `src/app/page.tsx` and add the same name to `STOPS`.
 
 ## Analytics
 

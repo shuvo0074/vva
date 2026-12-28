@@ -3,7 +3,7 @@
 import type { PointerEvent, ReactNode } from "react";
 
 /** Child cards light up under the pointer (--mx, --my) and tilt toward it (--rx, --ry). */
-export function Spot({ className, children }: { className?: string; children: ReactNode }) {
+export function Spot({ children }: { children: ReactNode }) {
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const card = (e.target as HTMLElement).closest<HTMLElement>("[data-spot]");
     if (!card) return;
@@ -20,5 +20,5 @@ export function Spot({ className, children }: { className?: string; children: Re
     card.style.removeProperty("--rx");
     card.style.removeProperty("--ry");
   };
-  return <div className={className} onPointerMove={move} onPointerOut={out}>{children}</div>;
+  return <div onPointerMove={move} onPointerOut={out}>{children}</div>;
 }

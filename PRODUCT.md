@@ -28,6 +28,7 @@ People. Software. AI. One partner for your next stage of growth. Three divisions
 - Name: Visionaries Virtual Aid (VVA). Keep the existing V-and-swoosh logo and its blues.
 - Very modern, interactive portfolio site with 3D animation (user's binding request).
 - Keep the 3D hero animation and the "Real products, in real hands" slider (user's binding request).
+- Sideways home page like the user's own portfolio, with floating 3D objects, a network background, headline reveals, service animations and micro-interactions (user's binding request). It should feel fluid and polished, not like an over-animated template.
 - Eye-catching through animation and interaction, not loud color or heavy type. The user rejected version 1 as "very basic" and version 2 as too bold, and pointed to their own portfolio (tarmimhoque.com.bd) as the reference: one 3D object that changes role as you scroll.
 
 ## Evidence on Hand

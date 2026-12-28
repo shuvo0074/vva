@@ -4,15 +4,16 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { DIVISIONS } from "@/data/divisions";
+import { isDeck } from "@/lib/deck";
 import { hasWebGL, setPaused, usePaused, useReduced } from "@/lib/motion";
-import { Arrow } from "./Arrow";
-import { Guard } from "./Guard";
+import { Arrow } from "../Arrow";
+import { Guard } from "../Guard";
 
-const MorphScene = dynamic(() => import("./MorphScene"), { ssr: false });
+const MorphScene = dynamic(() => import("../MorphScene"), { ssr: false });
 const WORDS = ["People", "Software", "AI"];
 
 /** Three chapters beside one particle scene that reshapes itself as you scroll. */
-export function DivisionStory() {
+export function StickyScrollStory() {
   const root = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const [near, setNear] = useState(false);
@@ -27,33 +28,46 @@ export function DivisionStory() {
     const chapters = [...el.querySelectorAll<HTMLElement>(".chapter")];
     const measure = () => {
       const a = chapters[0].getBoundingClientRect();
+      if (isDeck()) {
+        settle((el.clientWidth / 6 - (a.left + a.width / 2)) / a.width);
+        return;
+      }
       const gap = chapters[1].getBoundingClientRect().top - a.top;
       const stage = el.querySelector(".story-stage")!.getBoundingClientRect();
       // On phones the scene sits above the text, so chapters change lower on the screen.
       const line = stage.width > el.clientWidth * 0.8 ? (stage.bottom + innerHeight) / 2 : innerHeight / 2;
-      const raw = Math.min(2, Math.max(0, (line - (a.top + a.height / 2)) / gap));
+      settle((line - (a.top + a.height / 2)) / gap);
+    };
+    const settle = (value: number) => {
+      const raw = Math.min(2, Math.max(0, value));
       const whole = Math.min(1, Math.floor(raw));
       const part = Math.min(1, Math.max(0, (raw - whole - 0.22) / 0.56));
       progress.current = whole + part;
       setCurrent(Math.round(raw));
     };
     let started = false;
-    const loader = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting || started) return;
+    const load = () => {
+      if (started) return;
       started = true;
       setNear(hasWebGL());
       loader.disconnect();
+    };
+    const loader = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) load();
     }, { rootMargin: "900px" });
     const watcher = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
     loader.observe(el);
     watcher.observe(el);
+    // In the sideways layout the scene is one gesture away, so fetch it once the hero is running.
+    const early = isDeck() ? setTimeout(load, 1500) : undefined;
     measure();
-    addEventListener("scroll", measure, { passive: true });
+    addEventListener("scroll", measure, { capture: true, passive: true });
     addEventListener("resize", measure);
     return () => {
       loader.disconnect();
       watcher.disconnect();
-      removeEventListener("scroll", measure);
+      clearTimeout(early);
+      removeEventListener("scroll", measure, { capture: true });
       removeEventListener("resize", measure);
     };
   }, []);
@@ -63,6 +77,10 @@ export function DivisionStory() {
     const chapter = el?.querySelectorAll<HTMLElement>(".chapter")[i];
     const stage = el?.querySelector(".story-stage")?.getBoundingClientRect();
     if (!el || !chapter || !stage) return;
+    if (isDeck()) {
+      chapter.scrollIntoView({ inline: "start", block: "nearest", behavior: "smooth" });
+      return;
+    }
     const line = stage.width > el.clientWidth * 0.8 ? (stage.height + 80 + innerHeight) / 2 : innerHeight / 2;
     const r = chapter.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top + r.height / 2 - line, behavior: reduced ? "instant" : "smooth" });
@@ -83,7 +101,7 @@ export function DivisionStory() {
       </div>
       <div className="chapters">
         {DIVISIONS.map((d, i) => (
-          <article key={d.id} className="chapter" data-on={i === current}>
+          <article key={d.id} className="chapter" data-stop={WORDS[i]} data-on={i === current}>
             <h3>{d.name}</h3>
             <p className="chapter-line">{d.headline}.</p>
             <p>{d.line}</p>
