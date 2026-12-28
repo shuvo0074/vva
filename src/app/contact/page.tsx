@@ -16,6 +16,11 @@ export default function Contact() {
         <div className="prose contact-side">
           <h2>Email us directly</h2>
           <p><a className="big-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          {SITE.otherEmails.map((e) => <p key={e}><a className="big-mail" href={`mailto:${e}`}>{e}</a></p>)}
+          <h2>Call us</h2>
+          <ul className="phones">
+            {SITE.phones.map((p) => <li key={p.tel}><a className="big-mail" href={`tel:${p.tel}`}>{p.show}</a><span>{p.country}</span></li>)}
+          </ul>
           <h2>Prefer to talk?</h2>
           <p><Link className="text-link" href="/book">Book a Discovery Call</Link></p>
           <h2>Not sure what to ask for?</h2>

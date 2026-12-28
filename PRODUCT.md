@@ -22,7 +22,7 @@ People. Software. AI. One partner for your next stage of growth. Three divisions
 - Business support: virtual assistance, administrative support, customer support, data management, digital support, government and private-sector bidding support.
 - Software: any custom software, including web, mobile, browser and desktop apps, plus full AI automation.
 - All forms (contact, call request, project guide) open the visitor's email app. There is no mail backend.
-- No phone number, address or social links supplied.
+- Phone numbers and a second email address (in `src/data/site.ts`) are shown on the contact page. No address or social links supplied.
 
 ## Brand Commitments
 - Name: Visionaries Virtual Aid (VVA). Keep the existing V-and-swoosh logo and its blues.

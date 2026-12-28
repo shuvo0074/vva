@@ -3,6 +3,14 @@ export const SITE = {
   shortName: "VVA",
   url: "https://visionariesvirtualaid.com",
   email: "info@visionariesvirtualaid.com",
+  /** Shown on the contact page, after the main address. */
+  otherEmails: ["visionariesvirtualaid@gmail.com"],
+  /** `tel` is what the phone dials; `show` is what people read. */
+  phones: [
+    { tel: "+61456868847", show: "+61 456 868 847", country: "Australia" },
+    { tel: "+8801673552194", show: "+880 1673 552194", country: "Bangladesh" },
+    { tel: "+8801703715199", show: "+880 1703 715199", country: "Bangladesh" },
+  ],
   message: "People. Software. AI. One partner for your next stage of growth.",
   description:
     "Virtual assistance, custom software and AI automation from one team, for businesses in the USA, UK, Australia and Europe.",

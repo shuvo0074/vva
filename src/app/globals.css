@@ -740,6 +740,10 @@ th, td { padding: 1rem 1.2rem 1rem 0; border-bottom: 1px solid var(--line); vert
 
 /* Forms */
 .contact-side h2 { font-size: 1.6rem; }
+.contact-side p + p { margin-top: 0.4rem; }
+.phones { display: grid; gap: 0.4rem; }
+.phones li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; }
+.phones span { font-size: 0.95rem; color: var(--soft); }
 .big-mail { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 600; overflow-wrap: anywhere; }
 .contact-form { display: grid; gap: 1.4rem; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: end; }
