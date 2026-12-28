@@ -102,7 +102,7 @@ export default function Home() {
         <div className="wrap">
           <div className="band-head">
             <h2><HeadlineReveal>Real products, in real hands</HeadlineReveal></h2>
-            <p>Apps and sites our team has worked on, live for you to try.</p>
+            <p>Apps and sites you can try today, plus design, mapping and engineering work.</p>
           </div>
           <WorkStage />
         </div>

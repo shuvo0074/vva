@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { WORK } from "@/data/work";
+import { ALL_WORK, coverOf } from "@/data/work";
 import { Arrow } from "./Arrow";
 
-const N = WORK.length;
+const N = ALL_WORK.length;
 
 /** Project list beside a 3D rack of real screens. Pointing at a name brings its screen forward. */
 export function WorkStage() {
@@ -17,7 +17,7 @@ export function WorkStage() {
   return (
     <div className="work-stage">
       <ul className="work-names">
-        {WORK.map((p, i) => (
+        {ALL_WORK.map((p, i) => (
           <li key={p.slug} data-active={i === active}>
             <Link href={`/work/${p.slug}`} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)} onFocus={() => setActive(i)}>
               <span className="work-name">{p.name}</span>
@@ -38,7 +38,7 @@ export function WorkStage() {
           }}
           onPointerCancel={() => { start.current = null; }}
         >
-          {WORK.map((p, i) => {
+          {ALL_WORK.map((p, i) => {
             let d = i - active;
             if (d > N / 2) d -= N;
             if (d < -N / 2) d += N;
@@ -54,14 +54,14 @@ export function WorkStage() {
                   zIndex: 20 - far,
                 }}
               >
-                <Image src={p.images[0].src} alt={d === 0 ? p.images[0].alt : ""} width={p.images[0].w} height={p.images[0].h} sizes="(max-width: 800px) 60vw, 300px" draggable={false} />
+                <Image src={coverOf(p)} alt={d === 0 ? p.images[0].alt : ""} width={p.cover ? 720 : p.images[0].w} height={p.cover ? 1280 : p.images[0].h} sizes="(max-width: 800px) 60vw, 300px" draggable={false} />
               </div>
             );
           })}
         </div>
         <div className="rack-bar">
           <button type="button" onClick={() => go(-1)} aria-label="Previous project"><Arrow /></button>
-          <p aria-live="polite">{WORK[active].summary}</p>
+          <p aria-live="polite">{ALL_WORK[active].summary}</p>
           <button type="button" onClick={() => go(1)} aria-label="Next project"><Arrow /></button>
         </div>
       </div>
