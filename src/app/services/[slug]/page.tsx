@@ -81,7 +81,7 @@ function ServicePage({ s }: { s: Service }) {
       <PageHead title={s.headline} trail={[{ name: "Services", path: "/services" }, { name: d.name, path: `/services/${d.id}` }, { name: s.name, path }]} aside={<ServiceScene division={d.id} service={s.slug} />} tone={d.id}>
         <p className="lead">{s.short}</p>
         <div className="actions">
-          <Link className="button" href={`/start/${d.id}`}>{d.action}</Link>
+          <Link className="button" href={`/start/${d.id}`}>{s.action ?? d.action}</Link>
           <Link className="button button-line" href="/book">Book a Discovery Call</Link>
         </div>
       </PageHead>
@@ -92,7 +92,7 @@ function ServicePage({ s }: { s: Service }) {
           <OfferGrid items={s.tasks.map((t) => ({ name: t.title, body: t.body }))} />
         </div>
       </section>
-      <UseCases items={s.useCases} tools={s.tech} toolsTitle={s.division === "assist" ? "Tools we work in" : "What we build with"} />
+      <UseCases items={s.useCases} tools={s.tech} toolsTitle={s.toolsTitle ?? (s.division === "assist" ? "Tools we work in" : "What we build with")} />
       <RelatedWork slugs={s.work ?? []} />
       <ProcessBand />
       <Faqs items={s.faqs} />

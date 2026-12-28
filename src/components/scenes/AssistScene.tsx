@@ -4,7 +4,7 @@ import { type ReactNode, useRef } from "react";
 import { Tick } from "../Tick";
 import { useSequence } from "./useSequence";
 
-type Pane = "tasks" | "calendar" | "mail" | "chat" | "records" | "posts" | "bid";
+type Pane = "tasks" | "calendar" | "mail" | "chat" | "records" | "posts" | "bid" | "plan";
 const LAST = 6;
 
 const PANES: Record<Pane, { title: string; body: (step: number) => ReactNode }> = {
@@ -55,8 +55,13 @@ const PANES: Record<Pane, { title: string; body: (step: number) => ReactNode }> 
     title: "Bid checklist",
     body: (n) => <ul className="s-tasks">{["Read the requirements", "Collect certificates", "Draft the proposal", "Check every form", "Submit before the deadline"].map((t, i) => <li key={t} data-on={n > i}><i><Tick /></i>{t}</li>)}</ul>,
   },
+  plan: {
+    title: "Project plan",
+    body: (n) => <ul className="s-plan">{["Scope", "Quotes", "Materials", "Site work", "Handover"].map((t, i) => <li key={t} data-on={n > i}><b>{t}</b><span><i style={{ left: `${i * 17}%`, width: `${[26, 30, 28, 36, 32][i]}%` }} /></span></li>)}</ul>,
+  },
 };
 const VIEWS: Record<string, Pane[]> = {
+  "project-management": ["plan", "tasks", "calendar"],
   "administrative-support": ["calendar", "tasks", "mail"],
   "customer-support": ["chat", "mail", "tasks"],
   "data-management": ["records", "tasks", "mail"],

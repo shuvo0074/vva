@@ -10,6 +10,10 @@ export type Service = {
   metaTitle: string;
   metaDescription: string;
   headline: string;
+  /** Button label, when the division's own label does not suit. */
+  action?: string;
+  /** Heading above the `tech` list, when the usual one does not suit. */
+  toolsTitle?: string;
   problem: string;
   solution: string;
   useCases: string[];
@@ -47,6 +51,35 @@ export const SERVICES: Service[] = [
       { q: "What do you need from me to begin?", a: "A list of the tasks, access to the tools they use, and one or two examples of how you like them done." },
     ],
     related: ["administrative-support", "customer-support", "ai-automation"],
+  },
+  {
+    slug: "project-management",
+    division: "assist",
+    name: "Project management",
+    short: "Someone to keep the schedule, the people and the paperwork moving.",
+    metaTitle: "Remote Project Management Services",
+    metaDescription:
+      "Remote project management for contractors and growing businesses: schedules, suppliers, documents and client updates kept on track.",
+    headline: "Keep every project moving",
+    action: "Get project support",
+    problem: "Projects rarely stall on the big decisions. They stall on an unanswered email, a late quote or a change nobody wrote down, while the owner is busy doing the actual work.",
+    solution: "We take over the coordination. One person from our team keeps the schedule, chases what is due, records what changed and tells you early when something needs your decision.",
+    useCases: ["A contractor running several jobs at once", "An owner who is also the project manager", "A project with many suppliers and no single list"],
+    tech: ["Your project tools", "Google Workspace", "Microsoft 365", "Shared calendars"],
+    tasks: [
+      { title: "Schedules and milestones", body: "One current plan showing what is next, who has it and when it is due." },
+      { title: "Supplier and team coordination", body: "Quotes, orders and replies chased before they hold up the work." },
+      { title: "Documents and changes", body: "Contracts, drawings, approvals and changes filed where everyone can find them." },
+      { title: "Status updates", body: "A regular summary of progress, risks and the decisions we need from you." },
+    ],
+    fit: "Contractors, builders and small teams with more projects than time to coordinate them.",
+    faqs: [
+      { q: "Who have you managed projects for?", a: "We currently manage projects for Avanti Mechanical LLC, and we have managed projects for Oak City Homes and Peacemaker Land Company." },
+      { q: "Do you replace a site supervisor?", a: "No. We work remotely, so we handle the planning, communication and records. Work on site, and its safety, stays with your own people." },
+      { q: "Can you use the project tool we already have?", a: "Yes. We work in your tool. If you don't have one, a well-kept shared schedule is often enough to begin with." },
+    ],
+    related: ["administrative-support", "bid-proposal-support", "business-process-automation"],
+    work: ["oak-city-homes"],
   },
   {
     slug: "administrative-support",
@@ -232,8 +265,38 @@ export const SERVICES: Service[] = [
       { q: "Will the site be SEO friendly?", a: "Yes. We build in fast pages, clean structure, proper metadata and a sitemap from the start. Rankings also depend on your content and competition, so no one can promise a position." },
       { q: "What technology do you use?", a: "Often React and Next.js, though the choice follows the project. We'll explain the reasons in plain terms." },
     ],
-    related: ["custom-software-development", "digital-support", "desktop-software"],
+    related: ["logo-design", "custom-software-development", "digital-support"],
     work: ["oak-city-homes", "convay-web", "jutera", "bakhtiar-hossain"],
+  },
+  {
+    slug: "logo-design",
+    division: "build",
+    name: "Logo design",
+    short: "A clear, lasting mark for your business, ready for every place it appears.",
+    metaTitle: "Logo Design for Small Businesses",
+    metaDescription:
+      "Logo design for new and growing businesses, from first sketches to final files, with a website to match if you need one.",
+    headline: "A logo that works everywhere you do",
+    action: "Start a logo project",
+    toolsTitle: "Files you receive",
+    problem: "A logo made in a hurry shows it. It blurs on a sign, disappears at the size of an app icon, and looks different on every invoice.",
+    solution: "We start with your business and the places your logo has to appear, then sketch, refine and test it at real sizes. Because we also build websites, the logo and the site can be designed together.",
+    useCases: ["A new company that needs its first logo", "An old logo that only exists as a small image", "A new website that needs a matching identity"],
+    tech: ["SVG", "PDF", "PNG", "Full color", "One color"],
+    tasks: [
+      { title: "Concepts", body: "Early directions based on your business, for you to compare and comment on." },
+      { title: "Refinement", body: "The direction you choose, worked through until the shape and lettering are right." },
+      { title: "Color and small sizes", body: "Tested on light and dark backgrounds, and as small as an app icon." },
+      { title: "Final files", body: "Files for print and screen, in full color and in one color." },
+    ],
+    fit: "New businesses, and established ones whose logo no longer fits.",
+    faqs: [
+      { q: "Whose logos have you designed?", a: "We designed the logos for Oak City Homes and Peacemaker Land Company, along with their websites." },
+      { q: "Can you redraw the logo we already have?", a: "Yes. If you like your logo but only have a small or blurry copy, send us the best version you have and we'll tell you what can be done." },
+      { q: "Do you check trademarks?", a: "No. We design original work, but a trademark search and registration need a lawyer or a trademark professional." },
+    ],
+    related: ["web-development", "digital-support", "custom-software-development"],
+    work: ["oak-city-homes"],
   },
   {
     slug: "mobile-app-development",

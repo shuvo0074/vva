@@ -127,7 +127,7 @@ export default function Home() {
             <h2><HeadlineReveal>Hand over more than your inbox</HeadlineReveal></h2>
             <p>Virtual assistance that covers the daily running of a business, part-time, full-time or by project.</p>
           </div>
-          <OfferGrid items={DIVISIONS[0].offers} lead={<AssistScene />} />
+          <OfferGrid items={DIVISIONS[0].offers.slice(0, 8)} lead={<AssistScene />} />
         </div>
       </section>
 

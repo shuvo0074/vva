@@ -13,7 +13,7 @@ Next.js site for visionariesvirtualaid.com. Every page is pre-rendered for searc
 - `src/data/site.ts`: name, email, navigation, booking link and WhatsApp number (both empty for now)
 - `src/data/pricing.ts`: all prices. A `null` price shows as "Custom quote".
 - `src/data/divisions.ts`: the Assist, Build and Automate pages
-- `src/data/services.ts`: the 12 service pages, including search titles and FAQs
+- `src/data/services.ts`: the 14 service pages, including search titles and FAQs
 - `src/data/work.ts`: every project page. Images go in `public/work`, with a 420px-wide portrait copy of the first one (or of `cover`) in `public/ribbon` for the 3D scene. `WORK` is software visitors can open; `STUDIO` is work from the Upwork portfolio; `HERO` sets what circles the logo.
 - `src/data/clients.ts`: named clients, Upwork contracts and review quotes. To add a client logo, put the file in `public/clients` and set `logo`.
 - `src/data/general.ts`: industries, process steps, home page FAQs and articles.
