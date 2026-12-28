@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Tick } from "./Mocks";
 
 const FIELDS = [
@@ -22,6 +22,19 @@ export function InvoiceDemo() {
     return () => clearTimeout(t);
   }, [step]);
 
+  // Starts by itself the first time it is well in view, unless motion is reduced or paused.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!box.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      if (!document.documentElement.hasAttribute("data-paused")) setStep((s) => s || 1);
+    }, { threshold: 0.6 });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+
   const run = () => {
     setVerdict(null);
     setStep(1);
@@ -29,7 +42,7 @@ export function InvoiceDemo() {
   const status = verdict === "approved" ? "Approved. The bill is entered and the payment is scheduled." : verdict === "held" ? "Held. The supplier gets a question about the $84 difference." : step === LAST ? "The total is $84 above the order. Waiting for a person." : step === 0 ? "Ready to read one invoice." : "Reading the invoice.";
 
   return (
-    <div className="demo" data-step={step}>
+    <div className="demo" data-step={step} ref={box}>
       <div className="paper" aria-hidden="true">
         <strong>Northgate Paper Co.</strong>
         <span>Invoice NP-2041</span>

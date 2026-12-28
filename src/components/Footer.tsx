@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MotionButton } from "./MotionButton";
 import { DIVISIONS } from "@/data/divisions";
 import { byDivision } from "@/data/services";
 import { NAV, SITE } from "@/data/site";
@@ -26,6 +27,7 @@ export function Footer() {
           <li><Link href="/cookies">Cookies</Link></li>
           <li><Link href="/terms">Terms</Link></li>
           <CookieSettings />
+          <MotionButton />
         </ul>
       </div>
     </footer>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { Calculator } from "@/components/Calculator";
 import { Closing } from "@/components/Closing";
-import { DivisionPanels } from "@/components/DivisionPanels";
+import { DivisionStory } from "@/components/DivisionStory";
 import { FaqSearch } from "@/components/FaqSearch";
 import { Handoff } from "@/components/Handoff";
 import { HeroStage } from "@/components/HeroStage";
@@ -12,6 +12,7 @@ import { InvoiceDemo } from "@/components/InvoiceDemo";
 import { PricingOverview } from "@/components/Pricing";
 import { Spot } from "@/components/Spot";
 import { Steps } from "@/components/Steps";
+import { Words } from "@/components/Words";
 import { WorkStage } from "@/components/WorkStage";
 import { DIVISIONS } from "@/data/divisions";
 import { TESTIMONIALS } from "@/data/general";
@@ -51,20 +52,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="warm">
+      <section className="navy story-band">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2>Assist. Build. Automate.</h2>
+            <h2><Words>Assist. Build. Automate.</Words></h2>
             <p>Three divisions, one team. Take the one you need today and add the others when they start to make sense.</p>
           </div>
-          <DivisionPanels />
+          <DivisionStory />
         </div>
       </section>
 
       <section className="wrap band">
         <div className="band-head rise">
-          <h2>The real gains are where they meet</h2>
-          <p>Automation takes the routine steps and people take the judgment calls. Pick a process to see how the work can be shared.</p>
+          <h2><Words>The real gains are where they meet</Words></h2>
+          <p>Automation takes the routine steps and people take the judgment calls. Pick a process, then press any label to hand that step over.</p>
         </div>
         <Handoff />
       </section>
@@ -79,10 +80,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="lime-band">
+      <section className="mist">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2>Watch an automation ask for help</h2>
+            <h2><Words>Watch an automation ask for help</Words></h2>
             <p>Good automation knows when to stop. Run this simulated example: it reads an invoice, notices a problem, and waits for you.</p>
           </div>
           <InvoiceDemo />
@@ -93,7 +94,7 @@ export default function Home() {
       <section className="warm">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2>Hand over more than your inbox</h2>
+            <h2><Words>Hand over more than your inbox</Words></h2>
             <p>Virtual assistance that covers the daily running of a business, part-time, full-time or by project.</p>
           </div>
           <Spot className="bento">
@@ -115,7 +116,7 @@ export default function Home() {
       <section className="navy">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2>Industries we work with</h2>
+            <h2><Words>Industries we work with</Words></h2>
             <p>The tools differ, but the pressure is familiar: more work, the same number of hours.</p>
           </div>
           <Industries />
@@ -124,12 +125,13 @@ export default function Home() {
 
       <section className="wrap band">
         <div className="band-head rise">
-          <h2>Case studies</h2>
+          <h2><Words>Case studies</Words></h2>
           <p>What each product had to solve, and how it was built. <Link className="text-link" href="/work">See all projects</Link></p>
         </div>
         <div className="features">
           {FEATURED.map((p) => (
-            <Link key={p.slug} href={`/work/${p.slug}`} className={`feature f-${p.slug}`}>
+            <div key={p.slug} className="feature-slot">
+            <Link href={`/work/${p.slug}`} className={`feature f-${p.slug}`}>
               <div className="feature-copy">
                 <h3>{p.name}</h3>
                 <p>{p.challenge}</p>
@@ -139,6 +141,7 @@ export default function Home() {
                 {p.images.map((i) => <Image key={i.src} src={i.src} alt="" width={i.w} height={i.h} sizes="280px" />)}
               </div>
             </Link>
+            </div>
           ))}
         </div>
       </section>
@@ -146,7 +149,7 @@ export default function Home() {
       <section className="indigo">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2>How we work</h2>
+            <h2><Words>How we work</Words></h2>
             <p>Small, visible stages, so you are never waiting months to see something. <Link className="text-link" href="/how-we-work">The full process</Link></p>
           </div>
           <Steps />
@@ -156,7 +159,7 @@ export default function Home() {
       <section className="warm">
         <div className="wrap band">
           <div className="band-head rise">
-            <h2>Pricing that follows the work</h2>
+            <h2><Words>Pricing that follows the work</Words></h2>
             <p>You get a written scope and a clear quote before you commit. <Link className="text-link" href="/pricing">Compare the options</Link></p>
           </div>
           <PricingOverview />
@@ -174,7 +177,7 @@ export default function Home() {
 
       <section className="wrap band split">
         <div className="rise">
-          <h2>Questions, answered</h2>
+          <h2><Words>Questions, answered</Words></h2>
           <p className="after">Can&rsquo;t find yours? <Link className="text-link" href="/contact">Ask us directly</Link></p>
         </div>
         <FaqSearch />

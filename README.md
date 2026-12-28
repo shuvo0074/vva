@@ -18,6 +18,8 @@ Next.js site for visionariesvirtualaid.com. Every page is pre-rendered for searc
 - `src/data/general.ts`: industries, process steps, home page FAQs, articles and testimonials. The testimonials section stays hidden while the list is empty.
 - `src/components/HeroScene.tsx`: the 3D logo and ribbon
 - `src/components/WorkStage.tsx`: the project slider
+- `src/components/MorphScene.tsx`: the particle scene (people, software, AI)
+- `src/components/FlowLines.tsx`: the moving lines on page heads
 - `src/app/globals.css`: colors and layout
 
 ## Analytics

@@ -2,39 +2,20 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { WORK } from "@/data/work";
+import { hasWebGL, setPaused, usePaused } from "@/lib/motion";
+import { Guard } from "./Guard";
 import { LogoMark } from "./Logo";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
-
-/** If WebGL fails for any reason, the flat logo simply stays. */
-class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
-function hasWebGL() {
-  try {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return !!gl;
-  } catch {
-    return false;
-  }
-}
 
 export function HeroStage() {
   const box = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [paused, setPaused] = useState(false);
+  const paused = usePaused();
   const [still, setStill] = useState(false);
   const [front, setFront] = useState(0);
 
@@ -75,7 +56,7 @@ export function HeroStage() {
           <Link href={`/work/${project.slug}`}>{project.name}</Link>
           <span>{project.kind}</span>
           {!still && (
-            <button type="button" onClick={() => setPaused((p) => !p)}>
+            <button type="button" onClick={() => setPaused(!paused)}>
               {paused ? "Play motion" : "Pause motion"}
             </button>
           )}

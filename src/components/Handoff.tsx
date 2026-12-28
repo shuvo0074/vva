@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 type Step = { by: "software" | "person"; title: string; body: string };
 
@@ -41,17 +41,77 @@ const FLOWS: { id: string; tab: string; steps: Step[] }[] = [
 ];
 
 const WHO = { software: "Automation", person: "Person" };
+type By = Step["by"];
 
-/** Smooth ribbon through the step positions; coordinates are in a 500 x 200 box. */
-function ribbon(steps: Step[]) {
-  const y = (s: Step) => (s.by === "software" ? 50 : 150);
-  let d = `M-10 ${y(steps[0])}L50 ${y(steps[0])}`;
-  for (let i = 1; i < steps.length; i++) {
+/** Smooth ribbon through the step heights; coordinates are in a 500 x 200 box. */
+function ribbon(y: number[]) {
+  let d = `M-10 ${y[0]}L50 ${y[0]}`;
+  for (let i = 1; i < y.length; i++) {
     const x = 50 + i * 100;
     // Level under each step, curving only in the gap between them.
-    d += `L${x - 84} ${y(steps[i - 1])}C${x - 50} ${y(steps[i - 1])} ${x - 60} ${y(steps[i])} ${x - 26} ${y(steps[i])}`;
+    d += `L${x - 84} ${y[i - 1]}C${x - 50} ${y[i - 1]} ${x - 60} ${y[i]} ${x - 26} ${y[i]}`;
   }
-  return d + `L510 ${y(steps[steps.length - 1])}`;
+  return d + `L510 ${y[y.length - 1]}`;
+}
+const heights = (by: By[]): number[] => by.map((b) => (b === "software" ? 50 : 150));
+
+/** Eases the ribbon to its new shape whenever a step changes hands. */
+function useRibbon(by: By[]) {
+  const key = by.join();
+  const [y, setY] = useState(() => heights(by));
+  const now = useRef(y);
+  useEffect(() => {
+    const from = now.current;
+    const to = heights(key.split(",") as By[]);
+    const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    let start = 0;
+    const tick = (t: number) => {
+      start ||= t;
+      const k = quick ? 1 : Math.min(1, (t - start) / 700);
+      const e = 1 - Math.pow(1 - k, 4);
+      now.current = from.map((f, i) => f + (to[i] - f) * e);
+      setY(now.current);
+      if (k < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [key]);
+  return ribbon(y);
+}
+
+function Flow({ steps }: { steps: Step[] }) {
+  const original = steps.map((s) => s.by);
+  const [by, setBy] = useState(original);
+  const path = useRibbon(by);
+  const auto = by.filter((b) => b === "software").length;
+  const changed = by.some((b, i) => b !== original[i]);
+  return (
+    <>
+      <div className="flow-track">
+        <svg className="flow-ribbon" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d={path} />
+          <path className="flow-light" d={path} />
+        </svg>
+        <ol>
+          {steps.map((s, i) => (
+            <li key={s.title} data-by={by[i]}>
+              <button type="button" className="who" aria-label={`${s.title}: ${WHO[by[i]]}. Switch to ${WHO[by[i] === "software" ? "person" : "software"]}`} onClick={() => setBy(by.map((b, n) => (n === i ? (b === "software" ? "person" : "software") : b)))}>
+                {WHO[by[i]]}
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10m-2.5-2.5L11 13l2.5-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="flow-sum">
+        <span role="status">{auto} of {steps.length} steps automated, {steps.length - auto} with a person.</span>
+        {changed && <button type="button" onClick={() => setBy(original)}>Reset to our suggestion</button>}
+      </p>
+    </>
+  );
 }
 
 export function Handoff() {
@@ -78,21 +138,10 @@ export function Handoff() {
       </div>
       {FLOWS.map((f, i) => (
         <div key={f.id} role="tabpanel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} hidden={i !== current} className="flow">
-          <svg className="flow-ribbon" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d={ribbon(f.steps)} />
-          </svg>
-          <ol>
-            {f.steps.map((s) => (
-              <li key={s.title} data-by={s.by}>
-                <span className="who">{WHO[s.by]}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <Flow steps={f.steps} />
         </div>
       ))}
-      <p className="note">Illustrative examples. Your process sets the real steps.</p>
+      <p className="note">Illustrative examples. In a real project we agree with you on who does what.</p>
     </div>
   );
 }
