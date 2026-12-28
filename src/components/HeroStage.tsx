@@ -65,6 +65,11 @@ export function HeroStage() {
           </Guard>
         </div>
       )}
+      <div className="hero-cards" aria-hidden="true">
+        <p className="hero-card c-assist"><b>Assist</b>Client call notes ready</p>
+        <p className="hero-card c-build"><b>Build</b>New version in the store</p>
+        <p className="hero-card c-automate"><b>Automate</b>Invoice read, waiting for your OK</p>
+      </div>
       {ready && (
         <div className="hero-caption">
           <Link href={`/work/${project.slug}`}>{project.name}</Link>

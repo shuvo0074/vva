@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@/data/site";
 
-const OG = { url: "/og.png", width: 1200, height: 630, alt: "Visionaries Virtual Aid: we run the work and build the software" };
+const OG = { url: "/og.png", width: 1200, height: 630, alt: "Visionaries Virtual Aid: People. Software. AI." };
 
 export function pageMeta(title: string, description: string, path: string): Metadata {
   return {

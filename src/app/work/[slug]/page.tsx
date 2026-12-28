@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <PageHead title={p.name} trail={[{ name: "Work", path: "/work" }, { name: p.name, path: `/work/${p.slug}` }]}>
+      <PageHead title={p.name} trail={[{ name: "Our Work", path: "/work" }, { name: p.name, path: `/work/${p.slug}` }]}>
         <p className="lead">{p.summary}</p>
         <div className="actions">
           {p.links.map((l) => (
@@ -33,21 +33,27 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
       </PageHead>
-      <section className="band wrap project-body">
+      <section className="wrap band project-body">
         <div className="shots" data-count={p.images.length}>
           {p.images.map((img, i) => (
             <Image key={img.src} src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="(max-width: 700px) 70vw, 320px" preload={i === 0} />
           ))}
         </div>
-        <div>
-          <h2>What it does</h2>
+        <div className="case">
+          <h2>The challenge</h2>
+          <p>{p.challenge}</p>
+          <h2>The solution</h2>
+          <p>{p.solution}</p>
+          <h2>What was delivered</h2>
           <ul className="plain">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+          <h2>Where it is now</h2>
+          <p>{p.outcome}</p>
           <h2>Built with</h2>
-          <p>{p.tech.join(", ")}</p>
-          <p className="next"><Link className="text-link" href={`/work/${next.slug}`}>Next project: {next.name}</Link></p>
+          <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="after"><Link className="text-link" href={`/work/${next.slug}`}>Next project: {next.name}</Link></p>
         </div>
       </section>
-      <Closing title="Need something like this?" body="Tell us what yours should do. We will reply with questions before anything else." />
+      <Closing title="Need something like this?" />
     </>
   );
 }

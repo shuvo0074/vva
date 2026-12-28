@@ -10,11 +10,21 @@ Next.js site for visionariesvirtualaid.com. Every page is pre-rendered for searc
 
 ## Where to edit
 
-- `src/data/site.ts`: name, email, navigation
-- `src/data/services.ts`: every service page, including search titles and FAQs
+- `src/data/site.ts`: name, email, navigation, booking link and WhatsApp number (both empty for now)
+- `src/data/pricing.ts`: all prices. A `null` price shows as "Custom quote".
+- `src/data/divisions.ts`: the Assist, Build and Automate pages
+- `src/data/services.ts`: the 12 service pages, including search titles and FAQs
 - `src/data/work.ts`: every project page. Images go in `public/work`, with a 420px-wide copy of the first one in `public/ribbon` for the 3D scene.
+- `src/data/general.ts`: industries, process steps, home page FAQs, articles and testimonials. The testimonials section stays hidden while the list is empty.
 - `src/components/HeroScene.tsx`: the 3D logo and ribbon
+- `src/components/WorkStage.tsx`: the project slider
 - `src/app/globals.css`: colors and layout
 
+## Analytics
+
+Set `NEXT_PUBLIC_GA_ID` when building to turn on Google Analytics. Visitors are asked first, and nothing loads until they allow it. Without the ID there is no banner and no tracking.
+
+## Notes
+
 `old-site/` is a reference copy of the previous WordPress site and is not used by the build.
-The contact form opens the visitor's email app; there is no mail server.
+All forms open the visitor's email app; there is no mail server.

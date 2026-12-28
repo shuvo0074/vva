@@ -1,30 +1,25 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHead } from "@/components/PageHead";
 import { SITE } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta(
-  "Contact Us",
-  "Tell Visionaries Virtual Aid about the work you want off your plate or the software you want built.",
-  "/contact",
-);
+export const metadata = pageMeta("Contact Us", "Contact Visionaries Virtual Aid about virtual assistance, custom software or AI automation.", "/contact");
 
 export default function Contact() {
   return (
     <>
-      <PageHead title="Tell us what you need done" trail={[{ name: "Contact", path: "/contact" }]}>
+      <PageHead title="Tell us what you need" trail={[{ name: "Contact", path: "/contact" }]}>
         <p className="lead">A few sentences is enough. We will reply with questions, then a suggested way to start.</p>
       </PageHead>
-      <section className="band wrap split contact-split">
-        <div className="prose">
+      <section className="wrap band split">
+        <div className="prose contact-side">
           <h2>Email us directly</h2>
           <p><a className="big-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-          <h2>Useful to include</h2>
-          <ul className="plain">
-            <li>What you want done or built</li>
-            <li>The tools you use today</li>
-            <li>When you would like to start</li>
-          </ul>
+          <h2>Prefer to talk?</h2>
+          <p><Link className="text-link" href="/book">Book a Discovery Call</Link></p>
+          <h2>Not sure what to ask for?</h2>
+          <p><Link className="text-link" href="/start">Answer three questions</Link></p>
         </div>
         <ContactForm />
       </section>

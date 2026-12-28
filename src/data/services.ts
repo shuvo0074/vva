@@ -1,6 +1,8 @@
+import type { DivisionId } from "./divisions";
+
 export type Service = {
   slug: string;
-  arm: "run" | "build";
+  division: DivisionId;
   name: string;
   /** One line for lists. */
   short: string;
@@ -8,7 +10,10 @@ export type Service = {
   metaTitle: string;
   metaDescription: string;
   headline: string;
-  intro: string[];
+  problem: string;
+  solution: string;
+  useCases: string[];
+  tech: string[];
   tasks: { title: string; body: string }[];
   fit: string;
   faqs: { q: string; a: string }[];
@@ -19,17 +24,17 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "virtual-assistance",
-    arm: "run",
+    division: "assist",
     name: "Virtual assistance",
     short: "A dependable remote assistant for the tasks that fill your day.",
     metaTitle: "Virtual Assistant Services for US Businesses",
     metaDescription:
       "Remote virtual assistants for scheduling, inboxes, research and daily business tasks. Part-time, full-time or by project.",
     headline: "Hand off the tasks that fill your day",
-    intro: [
-      "A virtual assistant from our team takes on the recurring work that keeps you from the work only you can do. They learn how you like things done and work as an extension of your team.",
-      "You choose the shape of it: a few hours a week, a full-time seat, or a single project with a clear end.",
-    ],
+    problem: "Scheduling, inboxes, research and bookings are each small. Together they fill the day, and the work only you can do gets pushed to the evening.",
+    solution: "A virtual assistant from our team takes on that recurring work, learns how you like things done and becomes an extension of your team. Take a few hours a week, a full-time seat or a single project.",
+    useCases: ["A founder losing mornings to email", "A manager who needs meetings organized across time zones", "A one-off research or event project"],
+    tech: ["Google Workspace", "Microsoft 365", "Slack", "Your project tools"],
     tasks: [
       { title: "Calendar and meetings", body: "Booking, rescheduling, reminders, agendas and follow-up notes." },
       { title: "Inbox triage", body: "Sorting what needs you, drafting replies to the rest, and chasing answers." },
@@ -45,17 +50,17 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "administrative-support",
-    arm: "run",
+    division: "assist",
     name: "Administrative support",
     short: "Email, scheduling, data entry and documents, kept in order.",
     metaTitle: "Remote Administrative Support Services",
     metaDescription:
       "Remote administrative support for email, scheduling, documentation and data entry, without adding to your in-house team.",
     headline: "Keep the back office in order",
-    intro: [
-      "Administration rarely fails loudly. It slips: an unfiled document, a missed follow-up, a spreadsheet nobody trusts. We keep it current so the rest of the business can rely on it.",
-      "We work inside the tools you already use, following your process where you have one and documenting it where you don't.",
-    ],
+    problem: "Administration rarely fails loudly. It slips: an unfiled document, a missed follow-up, a spreadsheet nobody trusts. We keep it current so the rest of the business can rely on it.",
+    solution: "We work inside the tools you already use, following your process where you have one and documenting it where you don't.",
+    useCases: ["Paperwork that is always a week behind", "A process only one employee understands", "Regular data entry from forms or orders"],
+    tech: ["Google Workspace", "Microsoft 365", "Shared drives", "Your business software"],
     tasks: [
       { title: "Email and scheduling", body: "Shared inboxes, appointments and reminders managed every working day." },
       { title: "Documents", body: "Drafting, formatting, filing and version control for the paperwork you rely on." },
@@ -71,17 +76,17 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "customer-support",
-    arm: "run",
+    division: "assist",
     name: "Customer support",
     short: "Clear, professional replies to the people who pay you.",
     metaTitle: "Outsourced Customer Support Services",
     metaDescription:
       "Remote customer support for email, chat and order questions. Professional replies that protect your client relationships.",
     headline: "Give every customer a proper answer",
-    intro: [
-      "Customers remember how they were treated when something went wrong. We answer in your voice, solve what we can, and pass on what needs you with the full story attached.",
-      "Repeated questions are also useful information. We keep track of them, so you can fix the cause and not only the ticket.",
-    ],
+    problem: "Customers remember how they were treated when something went wrong. When replies depend on whoever has a spare minute, some of them wait too long.",
+    solution: "We answer in your voice, solve what we can, and pass on what needs you with the full story attached. Repeated questions are tracked, so you can fix the cause and not only the ticket.",
+    useCases: ["An online store with daily order questions", "A software product that needs front-line support", "A service business missing messages after hours"],
+    tech: ["Your help desk", "Shared inboxes", "Live chat", "Your CRM"],
     tasks: [
       { title: "Email and chat", body: "Questions, orders and complaints answered in the tone you set." },
       { title: "Escalation", body: "Agreed rules for what we handle and what comes straight to you." },
@@ -98,17 +103,17 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "data-management",
-    arm: "run",
+    division: "assist",
     name: "Data management",
     short: "Records that are accurate, organized and easy to find.",
     metaTitle: "Data Entry and Data Management Services",
     metaDescription:
       "Data entry, cleanup, research and database management, so your business can trust the numbers it runs on.",
     headline: "Make your records worth trusting",
-    intro: [
-      "Duplicate contacts, half-filled fields and five versions of one spreadsheet cost time on every task that touches them. We clean up what you have, then keep it clean.",
-      "When a spreadsheet has become a system, we can also build the database or internal tool it is trying to be.",
-    ],
+    problem: "Duplicate contacts, half-filled fields and five versions of one spreadsheet cost time on every task that touches them. We clean up what you have, then keep it clean.",
+    solution: "When a spreadsheet has become a system, we can also build the database or internal tool it is trying to be.",
+    useCases: ["A CRM full of duplicates", "A move from spreadsheets to a new system", "Prospect or supplier lists that need checking"],
+    tech: ["Excel", "Google Sheets", "Your CRM", "Databases"],
     tasks: [
       { title: "Cleanup", body: "Duplicates merged, formats made consistent, gaps found and filled." },
       { title: "Ongoing entry", body: "New records added on schedule and checked against their source." },
@@ -124,17 +129,17 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "digital-support",
-    arm: "run",
+    division: "assist",
     name: "Digital support",
     short: "Help with your website, social media and online platforms.",
     metaTitle: "Digital and Social Media Support Services",
     metaDescription:
       "Hands-on help with content updates, social media, online stores and the platforms your business runs on.",
     headline: "Keep your online presence up to date",
-    intro: [
-      "An outdated website or a silent social page makes a working business look closed. We handle the regular upkeep that is easy to postpone.",
-      "Because we also build software, a small website problem doesn't have to wait for a different company.",
-    ],
+    problem: "An outdated website or a silent social page makes a working business look closed. The upkeep is easy to postpone, because it is nobody's job.",
+    solution: "We handle the regular updates across your site, social accounts and platforms. Because we also build software, a small website problem doesn't have to wait for a different company.",
+    useCases: ["A website nobody has updated this year", "Social accounts without a regular schedule", "Listings that show the wrong hours or prices"],
+    tech: ["WordPress", "Your store platform", "Social media schedulers", "Design tools"],
     tasks: [
       { title: "Website content", body: "Pages, posts, products and images updated and checked on phones." },
       { title: "Social media", body: "Posts scheduled, comments watched, and messages passed to the right person." },
@@ -146,22 +151,22 @@ export const SERVICES: Service[] = [
       { q: "Do you write the content too?", a: "We can draft posts and page updates from your notes for you to approve." },
       { q: "Can you work on our current website?", a: "In most cases, yes. Send us the address and tell us what it runs on, and we'll take a look." },
     ],
-    related: ["web-app-development", "customer-support", "virtual-assistance"],
+    related: ["web-development", "customer-support", "virtual-assistance"],
     work: ["jutera", "bakhtiar-hossain"],
   },
   {
     slug: "bid-proposal-support",
-    arm: "run",
+    division: "assist",
     name: "Bid and proposal support",
     short: "Government and private-sector bids, from search to submission.",
     metaTitle: "Government Bid and Proposal Support",
     metaDescription:
       "Support for government and private-sector bidding: opportunity research, documentation, proposal preparation and submission.",
     headline: "Get the bid out complete and on time",
-    intro: [
-      "Good companies lose bids over missing forms and late starts. We assist through the whole process, from finding opportunities to preparing the submission.",
-      "You bring the expertise and the pricing. We keep the requirements, documents and deadlines under control.",
-    ],
+    problem: "Good companies lose bids over missing forms and late starts, not because of the quality of their work.",
+    solution: "We assist through the whole process, from finding opportunities to preparing the submission. You bring the expertise and pricing; we keep the requirements, documents and deadlines under control.",
+    useCases: ["A contractor new to government bidding", "A firm bidding only when someone has spare time", "A deadline with documents still missing"],
+    tech: ["Public tender portals", "Document templates", "Requirement checklists"],
     tasks: [
       { title: "Opportunity research", body: "Public and private listings checked against what you actually do." },
       { title: "Requirement checklists", body: "Every form, attachment and deadline pulled from the solicitation." },
@@ -177,17 +182,17 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "custom-software-development",
-    arm: "build",
+    division: "build",
     name: "Custom software",
     short: "Internal tools and products built around how you work.",
     metaTitle: "Custom Software Development Company",
     metaDescription:
       "Custom software development backed by 9 years of experience: internal tools, web, mobile and desktop apps built around your business.",
     headline: "Software shaped to your business",
-    intro: [
-      "Off-the-shelf tools make you work their way. When that costs more than it saves, we build the thing you actually need, and only that.",
-      "Our team has 9 years of experience in software development, across video conferencing, shared mobility, fleet operations and AI.",
-    ],
+    problem: "Off-the-shelf tools make you work their way. In time, the workarounds cost more than the subscription saves.",
+    solution: "We build the thing you actually need, and only that. Our team has nine years of software development experience across video conferencing, shared mobility, fleet operations and AI.",
+    useCases: ["Replacing a critical spreadsheet", "Bringing several departments into one system", "Launching a new digital product"],
+    tech: ["React", "Next.js", "Node.js", "GraphQL", "Firebase"],
     tasks: [
       { title: "Internal tools", body: "Dashboards, admin panels and portals that replace fragile spreadsheets." },
       { title: "Customer products", body: "Apps your customers sign in to, pay through and rely on." },
@@ -199,22 +204,22 @@ export const SERVICES: Service[] = [
       { q: "How much does custom software cost?", a: "It depends on scope, so we won't quote a number without knowing yours. Email us the problem you want solved and we'll reply with questions first." },
       { q: "Can we start small?", a: "Yes, and we recommend it. A small first version in real use teaches more than a long specification." },
     ],
-    related: ["web-app-development", "mobile-app-development", "ai-automation"],
+    related: ["web-development", "mobile-app-development", "ai-automation"],
     work: ["fleet-manager", "convay-web", "otoride"],
   },
   {
-    slug: "web-app-development",
-    arm: "build",
+    slug: "web-development",
+    division: "build",
     name: "Web apps and websites",
     short: "Fast sites and full applications that run in any browser.",
     metaTitle: "Web App and Website Development",
     metaDescription:
       "Web application and website development: fast, search-friendly sites, portals and full products that run in any browser.",
     headline: "Web apps and sites people enjoy using",
-    intro: [
-      "From a brand site to a realtime video platform, we build for the browser with the same care: quick to load, clear to use, and readable by search engines.",
-      "You own the result, on hosting you control.",
-    ],
+    problem: "A slow or confusing site loses people before they read a word. An internal web tool with the same faults costs your team time every day.",
+    solution: "We build brand sites, portals and full web products with the same care: quick to load, clear to use, and readable by search engines. You own the result, on hosting you control.",
+    useCases: ["Replacing a dated company website", "Giving customers a self-service portal", "Launching a realtime or subscription product"],
+    tech: ["React", "Next.js", "Node.js", "GraphQL", "WebRTC"],
     tasks: [
       { title: "Business websites", body: "Search-friendly sites that explain what you do and make it easy to get in touch." },
       { title: "Web applications", body: "Accounts, dashboards, payments and realtime features." },
@@ -226,22 +231,22 @@ export const SERVICES: Service[] = [
       { q: "Will the site be SEO friendly?", a: "Yes. We build in fast pages, clean structure, proper metadata and a sitemap from the start. Rankings also depend on your content and competition, so no one can promise a position." },
       { q: "What technology do you use?", a: "Often React and Next.js, though the choice follows the project. We'll explain the reasons in plain terms." },
     ],
-    related: ["custom-software-development", "digital-support", "browser-desktop-apps"],
+    related: ["custom-software-development", "digital-support", "desktop-software"],
     work: ["convay-web", "jutera", "bakhtiar-hossain"],
   },
   {
     slug: "mobile-app-development",
-    arm: "build",
+    division: "build",
     name: "Mobile apps",
     short: "iPhone and Android apps, through store release and beyond.",
     metaTitle: "Mobile App Development for iOS and Android",
     metaDescription:
       "iOS and Android app development with React Native and Flutter, from first build to App Store and Google Play release.",
     headline: "Apps that make it to the store",
-    intro: [
-      "Our team has shipped apps for scooter sharing, fleet management and video meetings on both the App Store and Google Play. You can download them and judge for yourself.",
-      "We usually build once for both platforms, which keeps cost and upkeep down.",
-    ],
+    problem: "Many apps stall before launch. Building two separate versions, passing store review and keeping up with new phones is more work than it first appears.",
+    solution: "We usually build once for both platforms and manage the store release with you. Our team has shipped apps for scooter sharing, fleet management and video meetings that you can download today.",
+    useCases: ["A new app for iPhone and Android", "A field app for staff on the move", "An existing app that needs rescuing"],
+    tech: ["React Native", "Flutter", "SwiftUI", "Firebase", "WebRTC"],
     tasks: [
       { title: "iOS and Android from one codebase", body: "Cross-platform apps in React Native or Flutter." },
       { title: "Maps, payments and hardware", body: "Live location, QR unlocking, ride passes and connected vehicles." },
@@ -253,22 +258,22 @@ export const SERVICES: Service[] = [
       { q: "Do you handle App Store and Google Play submission?", a: "Yes. We prepare the builds and listings and manage the review process with you." },
       { q: "Can you improve an app we already have?", a: "Yes. We begin by reviewing the code and the store history, then tell you what we would fix first." },
     ],
-    related: ["custom-software-development", "web-app-development", "ai-automation"],
+    related: ["custom-software-development", "web-development", "ai-automation"],
     work: ["otoride", "skootel", "convay-app"],
   },
   {
-    slug: "browser-desktop-apps",
-    arm: "build",
-    name: "Browser and desktop apps",
+    slug: "desktop-software",
+    division: "build",
+    name: "Desktop and browser software",
     short: "Extensions and desktop programs that sit where you work.",
-    metaTitle: "Browser Extension and Desktop App Development",
+    metaTitle: "Desktop Software and Browser Extensions",
     metaDescription:
       "Custom browser apps, extensions and desktop software for Windows and Mac that put your tools where your team already works.",
     headline: "Tools that live where you work",
-    intro: [
-      "Sometimes the right software isn't another website to log in to. It's a button in the browser you already have open, or a program that works with the files on your computer.",
-      "We build both, connected to the systems behind them.",
-    ],
+    problem: "Another website to log in to isn't always the answer. Some work happens inside a page you already have open, or with files and equipment on your own computer.",
+    solution: "We build browser extensions and desktop programs that sit where the work happens, connected to the systems behind them.",
+    useCases: ["Staff copying details out of web pages all day", "Work that must continue offline", "Software that talks to printers or equipment"],
+    tech: ["JavaScript", "TypeScript", "Browser extension APIs", "Windows", "macOS"],
     tasks: [
       { title: "Browser extensions", body: "Capture, fill, check or summarize information on the pages you use." },
       { title: "Desktop apps", body: "Programs for Windows and Mac, including offline use." },
@@ -280,21 +285,21 @@ export const SERVICES: Service[] = [
       { q: "Do I need an extension or a desktop app?", a: "If the work happens on web pages, an extension usually fits. If it involves local files, devices or working offline, a desktop app does. We'll advise once we know the task." },
       { q: "Can it connect to our existing software?", a: "Usually, if that software offers an API or export. We check this before proposing anything." },
     ],
-    related: ["custom-software-development", "ai-automation", "web-app-development"],
+    related: ["custom-software-development", "ai-automation", "web-development"],
   },
   {
     slug: "ai-automation",
-    arm: "build",
+    division: "automate",
     name: "AI automation",
     short: "Routine work done by software, with people on the judgment calls.",
     metaTitle: "AI Automation Services for Business",
     metaDescription:
       "AI automation for documents, inboxes, support and reporting. Software handles the routine steps and people make the judgment calls.",
     headline: "Automate the routine. Keep the judgment.",
-    intro: [
-      "AI is good at reading, sorting, drafting and copying between systems. It is less good at knowing when something is odd. We design automations around that difference.",
-      "Since we also do operations work by hand, we can run the steps that shouldn't be automated, and spot the ones that should.",
-    ],
+    problem: "Your team spends hours reading, sorting and drafting. AI is good at that, but far less good at knowing when something is odd, so a careless setup creates new problems.",
+    solution: "We design automations around that difference. Software handles the routine, people make the judgment calls, and every action is logged. Because we also do operations work by hand, we can spot which steps should stay human.",
+    useCases: ["A chatbot that answers from your own documents", "An agent that prepares quotes for approval", "Drafted replies for a busy support inbox"],
+    tech: ["Language model APIs", "Node.js", "Webhooks", "Your existing systems"],
     tasks: [
       { title: "Document processing", body: "Details read from invoices, forms and contracts, then entered where they belong." },
       { title: "Assistants and chatbots", body: "Answers drawn from your own material, with a clear route to a person." },
@@ -309,8 +314,34 @@ export const SERVICES: Service[] = [
     related: ["data-management", "customer-support", "custom-software-development"],
     work: ["magnusai-chatbot", "convay-web", "fleet-manager"],
   },
+  {
+    slug: "business-process-automation",
+    division: "automate",
+    name: "Business process automation",
+    short: "Whole workflows that run on their own and stop when a person is needed.",
+    metaTitle: "Business Process Automation Services",
+    metaDescription:
+      "Automate invoices, leads, onboarding, reporting and other business processes, with approvals and logs built in.",
+    headline: "Connect the steps between your tools",
+    problem: "Your tools each work well on their own. The trouble is in between, where people download, rename, retype and remind each other all day.",
+    solution: "We map the process from start to finish, connect the tools it touches, and automate the steps that follow rules. Approvals and exceptions still go to the right person.",
+    useCases: ["Supplier invoices, from inbox to accounting", "New leads, from form to first reply", "Weekly reports built from several systems"],
+    tech: ["Webhooks", "Node.js", "Language model APIs", "Your CRM", "Your accounting system"],
+    tasks: [
+      { title: "Process mapping", body: "Each step, rule and exception written down before anything is built." },
+      { title: "Tool connections", body: "Forms, inboxes, CRM, accounting and storage passing data reliably." },
+      { title: "Approvals and alerts", body: "The right person asked at the right moment, with the details in front of them." },
+      { title: "Logs and monitoring", body: "A record of each run, and a warning when something fails." },
+    ],
+    fit: "Teams whose work depends on moving information between systems.",
+    faqs: [
+      { q: "Do we have to replace our current software?", a: "Usually not. Most tools can be connected as they are. If one can't, we tell you before you spend money on it." },
+      { q: "Can we automate only part of a process?", a: "Yes. Starting with one or two steps is often the best way to begin." },
+    ],
+    related: ["ai-automation", "data-management", "custom-software-development"],
+    work: ["fleet-manager", "magnusai-chatbot"],
+  },
 ];
 
-export const RUN = SERVICES.filter((s) => s.arm === "run");
-export const BUILD = SERVICES.filter((s) => s.arm === "build");
+export const byDivision = (id: DivisionId) => SERVICES.filter((s) => s.division === id);
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);

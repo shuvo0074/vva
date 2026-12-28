@@ -1,43 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Closing } from "@/components/Closing";
 import { PageHead } from "@/components/PageHead";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta(
-  "About Visionaries Virtual Aid",
-  "A remote team with 6+ years in business support and 9 years in software development, working mostly with US businesses.",
-  "/about",
-);
+export const metadata = pageMeta("About Visionaries Virtual Aid", "A remote team with nine years in software development and 6+ years in business support, serving the USA, UK, Australia and Europe.", "/about");
 
 export default function About() {
   return (
     <>
-      <PageHead title="An extension of your team, not another vendor" trail={[{ name: "About", path: "/about" }]}>
-        <p className="lead">Visionaries Virtual Aid is a remote business support and software team working mostly with businesses in the US.</p>
+      <PageHead title="An extension of your team, not another vendor" trail={[{ name: "About Us", path: "/about" }]}>
+        <p className="lead">Visionaries Virtual Aid brings operations people and software developers together in one remote team.</p>
       </PageHead>
-      <section className="band wrap split">
+      <div className="wide-photo"><Image src="/photos/team-skyline.jpg" alt="Three people talking beside tall windows above a city" width={2000} height={1334} sizes="100vw" preload /></div>
+      <section className="wrap band split">
         <h2>Our mission</h2>
-        <div className="prose">
+        <div className="prose big">
           <p>To provide dependable, professional and efficient support that helps businesses operate better and grow with confidence.</p>
-          <p>We support administration, operations, documentation, research and coordination, so you can handle essential work without a large in-house team. We also assist with government and private-sector bids, from research to submission.</p>
+          <p>Most companies hire an outsourcing firm for the work and a software firm for the tools. The two rarely talk. We put them side by side, so the people doing the work and the people improving it are the same team.</p>
         </div>
       </section>
-      <section className="tint">
-        <div className="band wrap split">
-          <h2>What we bring</h2>
-          <dl className="tasks">
-            <div><dt>6+ years in business support</dt><dd>Administration, customer care, data and coordination.</dd></div>
-            <div><dt>9 years in software development</dt><dd>Mobile apps, web platforms, custom systems and AI. <Link href="/work">See the work</Link>.</dd></div>
-            <div><dt>40+ hours a week of dedicated support</dt><dd>Part-time, full-time or by project, depending on what you need.</dd></div>
-          </dl>
-        </div>
-      </section>
-      <section className="band wrap split">
-        <h2>How we work</h2>
+      <section className="trust"><div className="wrap trust-grid">
+        <p className="trust-big"><strong>9</strong><span>years of software development experience</span></p>
+        <p><strong>6+ years</strong> supporting business operations</p>
+        <p><strong>40+ hours</strong> a week of dedicated support available</p>
+        <p><strong>4 regions</strong> served: USA, UK, Australia and Europe</p>
+      </div></section>
+      <section className="wrap band split">
+        <h2>What we stand by</h2>
         <dl className="tasks">
           <div><dt>Confidentiality</dt><dd>Your information is used for your work and nothing else.</dd></div>
           <div><dt>Integrity</dt><dd>We tell you what we can do, what we can&rsquo;t, and when something has gone wrong.</dd></div>
           <div><dt>Long-term relationships</dt><dd>The better we know your business, the less you have to explain.</dd></div>
+          <div><dt>Work you can check</dt><dd>Our software is public. <Link href="/work">Try it yourself</Link>.</dd></div>
         </dl>
       </section>
       <Closing />

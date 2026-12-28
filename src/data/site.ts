@@ -3,13 +3,25 @@ export const SITE = {
   shortName: "VVA",
   url: "https://visionariesvirtualaid.com",
   email: "info@visionariesvirtualaid.com",
+  message: "People. Software. AI. One partner for your next stage of growth.",
   description:
-    "Virtual assistance, business support, custom software and AI automation from one team. Visionaries Virtual Aid works mostly with US businesses.",
+    "Virtual assistance, custom software and AI automation from one team, for businesses in the USA, UK, Australia and Europe.",
+  regions: ["USA", "UK", "Australia", "Europe"],
+
+  /** Paste a Calendly, Cal.com or similar link here. While empty, /book shows a request form. */
+  bookingUrl: "",
+  /** International number, digits only, e.g. "15551234567". While empty, WhatsApp is not offered. */
+  whatsapp: "",
 };
 
 export const NAV = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
+  { href: "/industries", label: "Industries" },
+  { href: "/work", label: "Our Work" },
+  { href: "/how-we-work", label: "How We Work" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About Us" },
+  { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];

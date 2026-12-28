@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { BUILD, RUN } from "@/data/services";
+import { DIVISIONS } from "@/data/divisions";
+import { byDivision } from "@/data/services";
 import { NAV, SITE } from "@/data/site";
+import { CookieSettings } from "./Analytics";
 import { LogoMark } from "./Logo";
 
 export function Footer() {
@@ -9,27 +11,32 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <LogoMark className="footer-mark" />
-          <p>Elevating the way you do business.</p>
+          <p>{SITE.message}</p>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
-        <FooterList title="Business support" items={RUN.map((s) => ({ href: `/services/${s.slug}`, label: s.name }))} />
-        <FooterList title="Software" items={BUILD.map((s) => ({ href: `/services/${s.slug}`, label: s.name }))} />
-        <FooterList title="Company" items={NAV} />
+        {DIVISIONS.map((d) => (
+          <List key={d.id} title={d.name} items={[{ href: `/services/${d.id}`, label: "Overview" }, ...byDivision(d.id).map((s) => ({ href: `/services/${s.slug}`, label: s.name }))]} />
+        ))}
+        <List title="Company" items={NAV.slice(2)} />
       </div>
-      <p className="wrap footer-legal">&copy; {SITE.name}</p>
+      <div className="wrap footer-legal">
+        <p>&copy; {SITE.name}. Serving the USA, UK, Australia and Europe.</p>
+        <ul>
+          <li><Link href="/privacy">Privacy</Link></li>
+          <li><Link href="/cookies">Cookies</Link></li>
+          <li><Link href="/terms">Terms</Link></li>
+          <CookieSettings />
+        </ul>
+      </div>
     </footer>
   );
 }
 
-function FooterList({ title, items }: { title: string; items: { href: string; label: string }[] }) {
+function List({ title, items }: { title: string; items: { href: string; label: string }[] }) {
   return (
     <nav aria-label={title}>
       <h2>{title}</h2>
-      <ul>
-        {items.map((i) => (
-          <li key={i.href}><Link href={i.href}>{i.label}</Link></li>
-        ))}
-      </ul>
+      <ul>{items.map((i) => <li key={i.href}><Link href={i.href}>{i.label}</Link></li>)}</ul>
     </nav>
   );
 }

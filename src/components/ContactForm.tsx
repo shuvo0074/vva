@@ -1,30 +1,29 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { BUILD, RUN } from "@/data/services";
-import { SITE } from "@/data/site";
+import { DIVISIONS } from "@/data/divisions";
+import { openEmail } from "@/lib/mail";
+import { track } from "./Analytics";
+import { MailFallback } from "./MailFallback";
 
-export function ContactForm() {
+/** Contact message, or a discovery call request when `call` is set. */
+export function ContactForm({ call = false }: { call?: boolean }) {
   const [opened, setOpened] = useState(false);
-  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const subject = `${get("topic")}: inquiry from ${get("company") || get("name")}`;
-    const body = [get("message"), "", get("name"), get("company")].filter((l, i) => l || i === 1).join("\r\n");
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const who = get("company") || get("name");
+    openEmail(call ? `Discovery call request from ${who}` : `${get("topic")}: inquiry from ${who}`, [
+      ...(call ? [`Topic: ${get("topic")}`, `Good times: ${get("times")}`, `Time zone: ${get("zone")}`, ""] : []),
+      get("message"),
+      "",
+      get("name"),
+      get("company"),
+    ]);
+    track("generate_lead", { method: call ? "discovery_call" : "contact_form" });
     setOpened(true);
-  }
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(SITE.email);
-      setCopied("done");
-    } catch {
-      setCopied("failed");
-    }
   }
 
   return (
@@ -37,25 +36,23 @@ export function ContactForm() {
         What do you need?
         <select name="topic" defaultValue="Not sure yet">
           <option>Not sure yet</option>
-          <optgroup label="Business support">{RUN.map((s) => <option key={s.slug}>{s.name}</option>)}</optgroup>
-          <optgroup label="Software">{BUILD.map((s) => <option key={s.slug}>{s.name}</option>)}</optgroup>
+          {DIVISIONS.map((d) => <option key={d.id} value={d.name}>{d.name}: {d.subtitle}</option>)}
+          <option value="A combination">A combination</option>
         </select>
       </label>
+      {call && (
+        <div className="field-row">
+          <label>Days and times that suit you<input name="times" required maxLength={120} placeholder="Tuesday or Thursday, 2 to 5 pm" /></label>
+          <label>Your city or time zone<input name="zone" required maxLength={60} placeholder="London" /></label>
+        </div>
+      )}
       <label>
-        Tell us about the work
-        <textarea name="message" rows={6} required maxLength={1500} placeholder="What takes up your time, or what would you like built?" />
+        {call ? "What should we talk about?" : "Tell us what you need"}
+        <textarea name="message" rows={call ? 4 : 6} required minLength={10} maxLength={1500} />
       </label>
-      <button className="button" type="submit">Write the email</button>
-      <p className="form-hint">This opens your email app with the message filled in. Nothing is sent until you press send.</p>
-      <div role="status">
-        {opened && (
-          <p className="form-opened">
-            Didn&rsquo;t your email app open? Write to {SITE.email} instead.{" "}
-            <button type="button" onClick={copy}>{copied === "done" ? "Address copied" : "Copy address"}</button>
-            {copied === "failed" && " Copying was blocked, so please select the address above."}
-          </p>
-        )}
-      </div>
+      <p className="hint">This opens your email app with the message filled in. Please don&rsquo;t include passwords.</p>
+      <button className="button" type="submit">{call ? "Request the call by email" : "Write the email"}</button>
+      <MailFallback show={opened} />
     </form>
   );
 }

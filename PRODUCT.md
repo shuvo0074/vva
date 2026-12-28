@@ -10,29 +10,31 @@ web
 Next.js (user's choice), to be hosted on the user's own DigitalOcean droplet. Domain stays at Namecheap.
 
 ## Users
-Business owners and operations managers, mostly in the US, who want work taken off their plate or software built. (Role detail inferred from the old site's copy; the US focus is confirmed.)
+Business owners and operations managers in the USA, UK, Australia and Europe who want work taken off their plate, software built or processes automated. (Regions come from the user's redesign brief; role detail is inferred.)
 
 ## Product Purpose
 Presents Visionaries Virtual Aid (VVA) and gets prospects to email. Must be SEO friendly. Success is a qualified enquiry to info@visionariesvirtualaid.com.
 
 ## Positioning
-One team that both runs day-to-day business operations and builds the custom software and AI automation behind them.
+People. Software. AI. One partner for your next stage of growth. Three divisions: Assist (virtual assistance), Build (custom software) and Automate (AI and process automation).
 
 ## Capabilities and Constraints
 - Business support: virtual assistance, administrative support, customer support, data management, digital support, government and private-sector bidding support.
 - Software: any custom software, including web, mobile, browser and desktop apps, plus full AI automation.
-- Contact form opens the visitor's email app. There is no mail backend.
+- All forms (contact, call request, project guide) open the visitor's email app. There is no mail backend.
 - No phone number, address or social links supplied.
 
 ## Brand Commitments
 - Name: Visionaries Virtual Aid (VVA). Keep the existing V-and-swoosh logo and its blues.
 - Very modern, interactive portfolio site with 3D animation (user's binding request).
+- Keep the 3D hero animation and the "Real products, in real hands" slider (user's binding request).
+- Bold and eye-catching. The user rejected the first version as "very basic".
 
 ## Evidence on Hand
 - Confirmed by the user: 6+ years of experience, 40+ hours a week of dedicated support, 9 years in software development.
 - Real projects with screenshots and store links, to be presented as the team's work: `../portfolio/tarmimhoque/src/data/portfolio.js`.
 - Old site copy and images: `old-site/`.
-- Absent, must not be fabricated: testimonials, client counts, results metrics, prices, certifications, office locations, response-time promises.
+- Absent, must not be fabricated: testimonials, client counts, results metrics, prices (shown as "Custom quote" until set in `src/data/pricing.ts`), certifications, office locations, response-time promises.
 
 ## Product Principles
 1. Show real work before making claims.

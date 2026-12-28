@@ -1,17 +1,23 @@
 import Link from "next/link";
-import { SITE } from "@/data/site";
+import { DIVISIONS } from "@/data/divisions";
+import { Arrow } from "./Arrow";
 import { SWOOSH } from "./Logo";
 
-export function Closing({ title = "Tell us what is taking up your time", body = "Describe the work or the software you have in mind. A few sentences is enough to start." }: { title?: string; body?: string }) {
+export function Closing({ title = "What would you like off your plate?" }: { title?: string }) {
   return (
     <section className="closing">
-      <svg className="closing-swoosh" viewBox="0 40 512 260" preserveAspectRatio="none" aria-hidden="true"><path d={SWOOSH} /></svg>
+      <svg className="closing-swoosh" viewBox="0 40 512 260" aria-hidden="true">
+        <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stopColor="#2c3a96" /><stop offset="0.6" stopColor="#69afe1" /><stop offset="1" stopColor="#c8f542" /></linearGradient></defs>
+        <path d={SWOOSH} fill="url(#sw)" />
+      </svg>
       <div className="wrap">
         <h2>{title}</h2>
-        <p>{body}</p>
+        <ul className="routes">
+          {DIVISIONS.map((d) => <li key={d.id}><Link href={`/start/${d.id}`} className={`route on-${d.id}`}>{d.action}<Arrow /></Link></li>)}
+        </ul>
         <div className="actions">
-          <Link className="button" href="/contact">Start a conversation</Link>
-          <a className="text-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <Link className="button" href="/book">Book a Discovery Call</Link>
+          <Link className="button button-line" href="/start">Tell Us What You Need</Link>
         </div>
       </div>
     </section>

@@ -40,7 +40,7 @@ const FLOWS: { id: string; tab: string; steps: Step[] }[] = [
   },
 ];
 
-const WHO = { software: "Software", person: "Person" };
+const WHO = { software: "Automation", person: "Person" };
 
 /** Smooth ribbon through the step positions; coordinates are in a 500 x 200 box. */
 function ribbon(steps: Step[]) {
