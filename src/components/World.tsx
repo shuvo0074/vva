@@ -33,7 +33,7 @@ export function World() {
   return (
     <div className="world" aria-hidden="true">
       <NetField />
-      {on && <Guard><FloatScene active={near} moving={!paused && !reduced} /></Guard>}
+      <div className="floats" data-on={near}>{on && <Guard><FloatScene active={near} moving={!paused && !reduced} /></Guard>}</div>
     </div>
   );
 }

@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sheet" data-stop="Process"><div className="wrap band">
+      <section className="night" data-stop="Process"><div className="wrap band">
         <div className="band-head rise">
           <h2><HeadlineReveal>The real gains are where they meet</HeadlineReveal></h2>
           <p>Automation takes the routine steps and people take the judgment calls. Pick a process, then press any label to hand that step over.</p>
@@ -82,7 +82,7 @@ export default function Home() {
         <Handoff />
       </div></section>
 
-      <section className="mist" data-stop="Idea to app">
+      <section className="night" data-stop="Idea to app">
         <div className="wrap band duet">
           <div className="rise">
             <h2><HeadlineReveal>One idea, shaped for every screen</HeadlineReveal></h2>
@@ -103,7 +103,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mist" data-stop="Demo">
+      <section className="night" data-stop="Demo">
         <div className="wrap band">
           <div className="band-head rise">
             <h2><HeadlineReveal>Watch an automation ask for help</HeadlineReveal></h2>
@@ -114,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="warm" data-stop="Assist">
+      <section className="night" data-stop="Assist">
         <div className="wrap band">
           <div className="band-head rise">
             <h2><HeadlineReveal>Hand over more than your inbox</HeadlineReveal></h2>
@@ -124,7 +124,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sheet" data-stop="Cost">
+      <section className="night" data-stop="Cost">
         <div className="wrap band">
           <div className="band-head rise">
             <h2><HeadlineReveal>What is that work costing you now?</HeadlineReveal></h2>
@@ -144,7 +144,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sheet" data-stop="Case studies"><div className="wrap band">
+      <section className="night" data-stop="Case studies"><div className="wrap band">
         <div className="band-head rise">
           <h2><HeadlineReveal>Case studies</HeadlineReveal></h2>
           <p>What each product had to solve, and how it was built. <Link className="text-link" href="/work">See all projects</Link></p>
@@ -177,7 +177,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="warm" data-stop="Pricing">
+      <section className="night" data-stop="Pricing">
         <div className="wrap band">
           <div className="band-head rise">
             <h2><HeadlineReveal>Pricing that follows the work</HeadlineReveal></h2>
@@ -188,7 +188,7 @@ export default function Home() {
       </section>
 
       {TESTIMONIALS.length > 0 && (
-        <section className="sheet"><div className="wrap band">
+        <section className="night"><div className="wrap band">
           <h2>What clients say</h2>
           <div className="quotes">
             {TESTIMONIALS.map((t) => <figure key={t.quote}><blockquote>{t.quote}</blockquote><figcaption>{t.name}, {t.role}</figcaption></figure>)}
@@ -196,7 +196,7 @@ export default function Home() {
         </div></section>
       )}
 
-      <section className="sheet" data-stop="Questions"><div className="wrap band split">
+      <section className="night" data-stop="Questions"><div className="wrap band split">
         <div className="rise">
           <h2><HeadlineReveal>Questions, answered</HeadlineReveal></h2>
           <p className="after">Can&rsquo;t find yours? <Link className="text-link" href="/contact">Ask us directly</Link></p>

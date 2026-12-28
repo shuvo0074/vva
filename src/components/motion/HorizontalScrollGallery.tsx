@@ -24,7 +24,7 @@ function innerScroll(target: EventTarget | null, deck: HTMLElement, dy: number) 
   return false;
 }
 
-const Chevron = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>;
+const Chevrons = () => [0, 1, 2].map((i) => <svg key={i} viewBox="0 0 14 24" aria-hidden="true" style={{ "--i": i } as React.CSSProperties}><path d="m2 4 8 8-8 8" /></svg>);
 
 /**
  * Sections side by side on large screens: one swipe in any direction, or one arrow key, moves one panel.
@@ -175,9 +175,9 @@ export function HorizontalScrollGallery({ children, stops }: { children: ReactNo
           {stops.map((s, i) => <li key={s}><button type="button" aria-label={s} aria-current={i === current ? "true" : undefined} onClick={() => go(i)}><span>{s}</span></button></li>)}
         </ol>
       </nav>
-      <button type="button" className="deck-arrow deck-prev" hidden={current === 0} onClick={() => go(current - 1)} aria-label="Previous screen"><Chevron /></button>
-      <button type="button" className="deck-arrow deck-next" hidden={last} data-hint={current === 0} onClick={() => go(current + 1)} aria-label="Next screen"><Chevron /></button>
-      <button type="button" className="deck-first" hidden={current === 0} onClick={() => go(0)} aria-label="Back to the first screen" title="Back to the first screen">
+      <button type="button" className="deck-arrow deck-prev" data-on={current > 0} onClick={() => go(current - 1)} aria-label="Previous screen"><Chevrons /></button>
+      <button type="button" className="deck-arrow deck-next" data-on={!last} onClick={() => go(current + 1)} aria-label="Next screen"><Chevrons /></button>
+      <button type="button" className="deck-first" data-on={current > 0} onClick={() => go(0)} aria-label="Back to the first screen" title="Back to the first screen">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 12H9.5m4.5-5-5 5 5 5" /></svg>
       </button>
     </>
