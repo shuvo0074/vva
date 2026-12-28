@@ -153,7 +153,7 @@ export const SERVICES: Service[] = [
       { q: "Can you work on our current website?", a: "In most cases, yes. Send us the address and tell us what it runs on, and we'll take a look." },
     ],
     related: ["web-development", "customer-support", "virtual-assistance"],
-    work: ["jutera", "bakhtiar-hossain"],
+    work: ["oak-city-homes", "jutera", "bakhtiar-hossain"],
   },
   {
     slug: "bid-proposal-support",
@@ -233,7 +233,7 @@ export const SERVICES: Service[] = [
       { q: "What technology do you use?", a: "Often React and Next.js, though the choice follows the project. We'll explain the reasons in plain terms." },
     ],
     related: ["custom-software-development", "digital-support", "desktop-software"],
-    work: ["convay-web", "jutera", "bakhtiar-hossain"],
+    work: ["oak-city-homes", "convay-web", "jutera", "bakhtiar-hossain"],
   },
   {
     slug: "mobile-app-development",

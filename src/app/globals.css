@@ -647,7 +647,8 @@ input[type="range"]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-ra
 .clients li + li { margin-top: 1.4rem; }
 .clients :is(a, span) { display: inline-flex; align-items: baseline; gap: 0.6rem; font-size: clamp(1.3rem, 1.9vw, 1.75rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: #fff; text-decoration: none; transition: transform 0.45s var(--ease), color 0.25s; }
 .clients a:hover { transform: translateX(0.6rem); color: var(--sky); }
-.clients p { margin-top: 0.3rem; color: var(--soft); }
+.clients p { margin-top: 0.2rem; color: var(--soft); }
+.clients .client-did { color: #fff; }
 .jobs-side h3 { font-size: 1.15rem; font-weight: 500; }
 .jobs { margin-top: 1rem; }
 .jobs li { border-top: 1px solid var(--line); }
@@ -909,7 +910,8 @@ html[data-deck]:not([data-deck-end]) { overflow: hidden; }
 [data-deck] .flow-sum { margin-top: 1rem; }
 [data-deck] .work-stage { margin-top: 1.4rem; }
 [data-deck] .rack { height: 27rem; } [data-deck] .slab { width: 14rem; } [data-deck] .rack-bar { margin-top: 0.8rem; }
-[data-deck] .work-name { font-size: 2.05rem; }
+[data-deck] .work-name { font-size: 1.85rem; }
+[data-deck] .work-names a { padding-block: 0.3rem; }
 [data-deck] :is(.demo, .bento, .industries, .features, .price-cards, .steps) { margin-top: 2rem; }
 [data-deck] .demo { padding: 2.6rem; }
 [data-deck] .after { margin-top: 1.2rem; }

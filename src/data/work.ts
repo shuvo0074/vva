@@ -69,6 +69,24 @@ export const WORK: Project[] = [
     links: [play("com.otoride.operatorapp"), { label: "App Store", url: "https://apps.apple.com/us/app/fleet-manager-2-0/id1588617371" }],
   },
   {
+    slug: "oak-city-homes",
+    name: "Oak City Homes",
+    kind: "Contractor website and logo",
+    summary: "The website and logo for a design-build contractor in Raleigh, North Carolina, with project management alongside.",
+    categories: ["Web Applications", "Business Support"],
+    challenge: "Homeowners planning an addition, a renovation or a new home want to see finished work, understand the process and get a sense of cost before they call.",
+    solution: "Our team designed the logo, built the website and managed projects for the company. The site brings its services, finished projects, pricing and process together, with a free call one tap away.",
+    outcome: "Live at builtbyoakcity.com.",
+    features: ["Logo", "Website with service and location pages", "Project gallery and pricing pages", "Project management"],
+    tech: ["Astro"],
+    images: [
+      { src: "/work/oak-city-homes-phone.jpg", w: 780, h: 1688, alt: "Oak City Homes home page on a phone" },
+      { src: "/work/oak-city-homes-2.jpg", w: 780, h: 1688, alt: "Oak City Homes project gallery on a phone" },
+      { src: "/work/oak-city-homes-3.jpg", w: 780, h: 1688, alt: "Oak City Homes home additions page on a phone" },
+    ],
+    links: [{ label: "Visit Oak City Homes", url: "https://www.builtbyoakcity.com/" }],
+  },
+  {
     slug: "convay-app",
     name: "Convay Mobile",
     kind: "Video meeting app",
@@ -168,7 +186,7 @@ export const WORK: Project[] = [
   },
 ];
 
-/** Work from our teammate's Upwork portfolio. Descriptions follow what the portfolio says. */
+/** Work from our Upwork portfolio. Descriptions follow what the portfolio says. */
 export const STUDIO: Project[] = [
   {
     slug: "architectural-rendering",
@@ -178,7 +196,7 @@ export const STUDIO: Project[] = [
     categories: ["Engineering & Design"],
     challenge: "A floor plan is hard to picture as a finished place, especially for people who don't read drawings every day.",
     solution: "The plans are drawn, then modeled and rendered in 3D so the building can be seen inside and out.",
-    outcome: "Shown in our teammate's Upwork portfolio.",
+    outcome: "Shown in our Upwork portfolio.",
     features: ["Floor plans", "Exterior renderings", "Interior renderings"],
     tech: ["3D modeling", "Rendering"],
     cover: "/work/architecture-cover.jpg",
@@ -198,7 +216,7 @@ export const STUDIO: Project[] = [
     categories: ["Engineering & Design"],
     challenge: "Managing electricity distribution across the Mymensingh and Chittagong divisions depends on knowing what is on the ground, and exactly where.",
     solution: "Features were extracted from satellite and drone images in ArcGIS Pro, then georeferenced, classified by land use and checked for accuracy.",
-    outcome: "Our teammate did this work as a GIS Specialist at the Center for Environmental and Geographic Information Services (CEGIS).",
+    outcome: "VVA's owner did this work as a GIS Specialist at the Center for Environmental and Geographic Information Services (CEGIS).",
     features: ["Road, structure and water body mapping", "Georeferencing", "Land use classification", "Quality checks"],
     tech: ["ArcGIS Pro", "ArcMap", "Remote sensing"],
     cover: "/work/gis-cover.jpg",
@@ -217,8 +235,8 @@ export const STUDIO: Project[] = [
     summary: "Photorealistic renderings and animation of homes for an architectural firm in Bangladesh.",
     categories: ["Engineering & Design"],
     challenge: "An architectural firm needed its residential projects to look real before they were built.",
-    solution: "Our teammate worked on contract as the firm's primary 3D visualizer, handling modeling, lighting and texturing.",
-    outcome: "A video compilation is in our teammate's Upwork portfolio.",
+    solution: "VVA's owner worked on contract as the firm's primary 3D visualizer, handling modeling, lighting and texturing.",
+    outcome: "A video compilation is in our Upwork portfolio.",
     features: ["Photorealistic still renderings", "Animated walkthroughs", "Lighting and texturing"],
     tech: ["3D modeling", "3D lighting", "3D texturing"],
     cover: "/work/interiors-cover.jpg",
@@ -265,7 +283,7 @@ export const STUDIO: Project[] = [
     summary: "Panel layout and control scheme for a 1,500 kW gas generator.",
     categories: ["Engineering & Design"],
     challenge: "A 1,500 kW MWM gas generator needed a control panel, starting from the automation engineer's list of PLC inputs and outputs.",
-    solution: "Our teammate, the service engineer on the project, worked out the panel configuration and drafted the control scheme.",
+    solution: "VVA's owner, the service engineer on the project, worked out the panel configuration and drafted the control scheme.",
     outcome: "Completed in September 2020.",
     features: ["Control scheme", "Panel configuration", "Isometric view of the panel"],
     tech: ["EPLAN", "AutoCAD"],
@@ -279,13 +297,12 @@ export const ALL_WORK: Project[] = [...WORK, ...STUDIO];
 export const getProject = (slug: string) => ALL_WORK.find((p) => p.slug === slug);
 export const coverOf = (p: Project) => p.cover ?? p.images[0].src;
 
-/** The pictures that circle the logo on the home page: software and studio work in turn, plus a client. */
+/** The pictures that circle the logo on the home page: apps and sites with studio work in between. */
 export type HeroItem = { key: string; name: string; kind: string; href: string; texture: string };
 const small = (src: string) => src.replace("/work/", "/ribbon/");
 const heroItem = (p: Project): HeroItem => ({ key: p.slug, name: p.name, kind: p.kind, href: `/work/${p.slug}`, texture: small(coverOf(p)) });
 /** The ring turns so that the last ones here come to the front first. */
 const guests: HeroItem[] = ["architectural-rendering", "generator-control-panel", "revenue-tracker", "plc-batch-process", "residential-visualization", "power-network-mapping"].flatMap((slug) => STUDIO.filter((p) => p.slug === slug)).map(heroItem);
-guests.splice(4, 0, { key: "oak-city-homes", name: "Oak City Homes", kind: "Our client in Raleigh, NC", href: "/work#clients", texture: "/ribbon/oak-city-homes-phone.jpg" });
 /** Spread the other work evenly between the apps, all the way around. */
 export const HERO: HeroItem[] = WORK.map(heroItem);
 guests.forEach((g, i) => HERO.splice(Math.round((i * (WORK.length + guests.length)) / guests.length), 0, g));

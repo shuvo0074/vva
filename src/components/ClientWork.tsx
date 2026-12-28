@@ -20,6 +20,7 @@ export function ClientWork() {
               <div className="client-logo" aria-hidden="true">{c.logo ? <Image src={c.logo} alt="" fill sizes="140px" /> : <b>{c.name}</b>}</div>
               <div>
               {c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}<Arrow out /></a> : <span>{c.name}</span>}
+              <p className="client-did">{c.work}</p>
               <p>{c.note}</p>
               </div>
             </li>
