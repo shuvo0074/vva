@@ -11,6 +11,8 @@ export const SITE = {
     { tel: "+8801673552194", show: "+880 1673 552194", country: "Bangladesh" },
     { tel: "+8801703715199", show: "+880 1703 715199", country: "Bangladesh" },
   ],
+  /** Secondary website, shown on the contact page. */
+  otherSite: { url: "https://tarmimhoque.com.bd/", show: "tarmimhoque.com.bd" },
   message: "People. Software. AI. One partner for your next stage of growth.",
   description:
     "Virtual assistance, custom software and AI automation from one team, for businesses in the USA, UK, Australia and Europe.",

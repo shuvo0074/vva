@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arrow } from "@/components/Arrow";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHead } from "@/components/PageHead";
 import { SITE } from "@/data/site";
@@ -21,6 +22,8 @@ export default function Contact() {
           <ul className="phones">
             {SITE.phones.map((p) => <li key={p.tel}><a className="big-mail" href={`tel:${p.tel}`}>{p.show}</a><span>{p.country}</span></li>)}
           </ul>
+          <h2>Our second website</h2>
+          <p><a className="big-mail" href={SITE.otherSite.url} target="_blank" rel="noopener">{SITE.otherSite.show}<Arrow out /></a></p>
           <h2>Prefer to talk?</h2>
           <p><Link className="text-link" href="/book">Book a Discovery Call</Link></p>
           <h2>Not sure what to ask for?</h2>
