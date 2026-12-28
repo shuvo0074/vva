@@ -18,7 +18,7 @@ export default function Page() {
         <div className="band-head"><h2><HeadlineReveal>Who does what</HeadlineReveal></h2><p>Part of planning is deciding which steps belong to people and which to software.</p></div>
         <Handoff />
       </section>
-      <section className="warm">
+      <section className="night">
         <div className="wrap band split">
           <h2><HeadlineReveal>What you can expect</HeadlineReveal></h2>
           <dl className="tasks">

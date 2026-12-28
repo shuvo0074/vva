@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Analytics } from "@/components/Analytics";
+import { Backdrop } from "@/components/Backdrop";
 import { Cursor } from "@/components/Cursor";
 import { Dock } from "@/components/Dock";
 import { Footer } from "@/components/Footer";
@@ -51,8 +52,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <MotionProvider>
         <a className="skip" href="#main">Skip to content</a>
         <JsonLd data={organization} />
+        <Backdrop />
         <Header />
-        <main id="main" tabIndex={-1}><RouteTransition>{children}</RouteTransition></main>
+        <main id="main" className="dark" tabIndex={-1}><RouteTransition>{children}</RouteTransition></main>
         <Footer />
         <Dock />
         </MotionProvider>

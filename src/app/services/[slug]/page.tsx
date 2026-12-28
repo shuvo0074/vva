@@ -53,14 +53,14 @@ function DivisionPage({ d }: { d: Division }) {
         </div>
       </PageHead>
       <ProblemSolution problem={d.problem} solution={d.solution} />
-      <section className="warm">
+      <section className="night">
         <div className="wrap band">
           <h2><HeadlineReveal>What we deliver</HeadlineReveal></h2>
           <OfferGrid items={d.offers} />
         </div>
       </section>
       {d.id === "assist" && <section className="wrap band"><h2><HeadlineReveal>What is that work costing you now?</HeadlineReveal></h2><Calculator /></section>}
-      {d.id === "automate" && <section className="mist"><div className="wrap band"><h2><HeadlineReveal>Try a simulated run</HeadlineReveal></h2><InvoiceDemo /></div></section>}
+      {d.id === "automate" && <section className="night"><div className="wrap band"><h2><HeadlineReveal>Try a simulated run</HeadlineReveal></h2><InvoiceDemo /></div></section>}
       <UseCases items={d.useCases} tools={d.tools} toolsTitle={d.id === "assist" ? "Tools we work in" : "What we build with"} />
       <RelatedWork slugs={d.work} />
       <ProcessBand />
@@ -84,7 +84,7 @@ function ServicePage({ s }: { s: Service }) {
         </div>
       </PageHead>
       <ProblemSolution problem={s.problem} solution={s.solution} />
-      <section className="warm">
+      <section className="night">
         <div className="wrap band">
           <div className="band-head"><h2><HeadlineReveal>What you get</HeadlineReveal></h2><p><strong>A good fit for:</strong> {s.fit}</p></div>
           <OfferGrid items={s.tasks.map((t) => ({ name: t.title, body: t.body }))} />

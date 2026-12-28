@@ -20,7 +20,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <PageHead title={d.action} tone={d.id} trail={[{ name: "Project guide", path: "/start" }, { name: d.name, path: `/start/${d.id}` }]}><p className="lead">{d.line}</p></PageHead>
-      <section className="warm"><div className="wrap band"><Wizard need={d.id} /></div></section>
+      <section className="night"><div className="wrap band"><Wizard need={d.id} /></div></section>
     </>
   );
 }

@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <>
       <PageHead title="Find your starting point" trail={[{ name: "Project guide", path: "/start" }]}><p className="lead">A few quick questions. You will see our suggestion before you share any details.</p></PageHead>
-      <section className="warm"><div className="wrap band"><Wizard /></div></section>
+      <section className="night"><div className="wrap band"><Wizard /></div></section>
     </>
   );
 }
